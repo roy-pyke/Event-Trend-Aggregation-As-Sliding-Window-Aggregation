@@ -1,0 +1,49 @@
+\section{Choosing a Plan}
+\label{sec:plans}
+
+No plan dominates (Section~\ref{sec:planspace}), so \abaxopt{} selects a plan per query.
+The model charges \rowstackrt{} $n\bar d' + n^2$ more operations per event than \rowstack{}; wherever our runs record the predictions, \abaxopt{} chose it only in a
+\emph{near-tie}, where two plans' predicted times differ by a few percent. It is the plan to request for a
+bounded time per event (Theorem~\ref{thm:rt}).
+
+\para{Two systems.} All plans run in our library. \abaxcore{} selects among the new plans only (\rowstack{} and
+\rowstackrt{} with floats, \inverse{} with exact integers), and \abaxopt{} among all plans.
+
+\para{Precedents.} COGRA~\cite{cogra}, HAMLET~\cite{hamlet} and stream slicing~\cite{scotty} also select
+strategies. Here plans from different systems compute the same product, so switching per query and per key is sound.
+
+
+\subsection{Cost model and calibration}
+\label{sec:plans-cost}
+
+\abaxopt{} predicts the time per relevant event of a plan as
+$t = t_{\mathrm{fix}} + \mathit{ops}\,(t_{\mathrm{op}} + t_{\mathrm{bit}}\,\mathit{bits}/64)$ nanoseconds, with
+$\mathit{ops}$ the operations of the plan (Table~\ref{tab:plans}) and $\mathit{bits}$ the bit length of the
+window counts. The three coefficients are fitted per plan and number type, with $t_{\mathrm{bit}} = 0$ except for
+big integers, from \calRuns{} runs of \calRegexes{} queries on a synthetic stream. Stream statistics come from a
+prefix of $10^{5}$ events, and the plan with the smallest predicted time runs. Latency bounds and memory are not
+part of this objective. The fits are coarse: median relative errors of \calErrMedMin--\calErrMedMax\%
+and 90th percentiles of up to \calErrPNinetyMax\%. The claim is not the fit but the regret,
+the slowdown against the fastest plan, on held-out settings (Section~\ref{sec:exp-select}). On the held-out grid,
+selection takes at most \selOverheadMsMax\,ms per query.
+
+
+
+\subsection{Partitioned streams}
+\label{sec:plans-keys}
+
+Every key owns the state of one plan, freed once the key is idle for $\tau + s$ time units ($\tau + 1$ under span semantics). \abaxopt{}
+selects one plan per query, in at most \realKeyedSelOverheadMax\,s, from per-key statistics of a prefix of the
+measured stream, read in advance (three windows, clamped to $10^6$--$4\cdot 10^6$ relevant events;
+all of BPI 2017, \realKeyedPrefixShareMin--\realKeyedPrefixShareMax\% of the others). Online they would come
+from the stream's history. Section~\ref{sec:exp-select} draws them from other parts.
+
+For float answers the model uses per-key means of the events per window and of the results per relevant
+event, plus a measured cost per created state, for every plan but \inverse. Per-window counters are candidates
+only if all live keys' $k$ rows fit in memory.
+
+
+
+We do not claim that \abaxopt{} finds the fastest plan at small
+$k$ (Section~\ref{sec:exp-select}).{}
+

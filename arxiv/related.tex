@@ -1,0 +1,64 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Event trend aggregation.} A-Seq~\cite{aseq} (Section~\ref{sec:sota}), Sharon~\cite{sharon},
+Muse~\cite{muse}, HAMLET~\cite{hamlet} and Gloria~\cite{gloria} share aggregation among queries. COGRA~\cite{cogra} selects the
+coarsest granularity a query permits (precedents of plan selection: Section~\ref{sec:plans}).
+Bourhis, Riveros and Salas~\cite{acel} give aggregation in complex event recognition a formal query language and an automaton
+model over commutative monoids, and name efficient evaluation as future work.
+DIPSUM~\cite{dipsum} decomposes the summary of SuSe along the \emph{pattern}: a sequence query is cut at event
+types into sub-queries on the nodes of an event network; their partial counts are multiplied at the cut.
+\sys decomposes along the \emph{stream}: the matrices of adjacent time intervals multiply. The two are
+orthogonal.
+
+\para{GRETA's optimality.} GRETA's time, quadratic in the events per window and linear in the windows
+per event, is proven optimal~\cite{greta}. The proof assumes adjacent-event predicates, which force comparing all pairs
+of events, and per-window aggregates. Without such predicates, COGRA removes the first factor and
+sliding-window aggregation removes the second, so our plans do not contradict the theorem. Our reduction covers
+the predicate-free part. Predicates over a small attribute domain fold into the automaton. For general
+comparisons of adjacent events, graph-based methods such as GRETA remain state of the art, at quadratic cost.
+
+\para{Enumeration engines.} CEP systems~\cite{sase,sase+,zstream,flinkcep} and regex engines~\cite{rematch}
+construct matches before aggregating, CORE~\cite{core} with output-linear delay. For aggregates under
+skip-till-any-match this step is the bottleneck~\cite{greta,suse}.
+
+
+\para{Sliding-window aggregation.} Panes and slices~\cite{panes,li05windows,krishnamurthy06,scotty} share
+partial aggregates among overlapping windows. Two-stacks, DABA, FiBA and
+FlatFAT~\cite{basin15,daba,fiba,flatfat} maintain a window product for any associative operator with
+$O(1)$ or $O(\log m)$ operator applications per event~\cite{swag-tutorial}. Railgun~\cite{railgun} keeps real-time
+sliding windows for plain aggregates over an event reservoir.
+An aggregate of matches is not decomposable over events. Matrices are known to fit these algorithms: a
+monograph on moving sums lists matrix multiplication among the operators and notes that subtract-on-evict
+deteriorates in floating point~\cite{maslen-rockmore}. It neither counts matches of automata nor proves space lower bounds.
+A patent maintains the sliding product of hidden-Markov-model matrices via one partial product per window position
+or, for invertible matrices, via the inverse of the evicted factor~\cite{turin-patent}. New here are
+structured elements (near-identity matrices, one row queried) that need a byte per event instead of $n^2$
+numbers, entries of unbounded size, and an exact inverse where one exists (Proposition~\ref{prop:invertible},
+Section~\ref{sec:inverse}).
+
+\para{Regular languages over sliding windows, weighted automata.} Membership of the window in a regular
+language takes constant, logarithmic or linear space~\cite{ganardi-querying,ganardi-trichotomy} and constant
+latency over the finite transition monoid~\cite{ganardi-lowlatency}. For a finite monoid, such membership and
+sliding-window aggregation are essentially the same problem~\cite{grez-sliding}. A patent detects patterns over
+out-of-order streams via Boolean transition matrices~\cite{klaedtke-patent}.
+Counting subsequence matches changes the algebra (matrices over $\N$), the algorithms and the complexity
+landscape (Table~\ref{tab:landscape}).
+Ganardi,
+Hucke and Lohrey end by asking about weighted automata in the sliding-window model~\cite{ganardi-querying}.
+A journal extension asks for queries with non-Boolean answers~\cite{ganardi-trichotomy}. For the counting
+semiring and subsequence matching, Sections~\ref{sec:algorithms} and~\ref{sec:space} give $O(n^2)$ amortised
+arithmetic operations per symbol on numbers of up to $O(m)$ bits and the space bounds of
+Table~\ref{tab:landscape}.
+Bourhis, Capelli, Mengel and Riveros~\cite{bourhis-dynamic} count answers to monadic second-order (MSO) queries on a dynamic
+string, via a balanced product tree of $\N$-matrices of an unambiguous automaton, at logarithmic cost per
+update. Their answers are tuples of positions, so their counts stay polynomial. Subsequence counts grow
+exponentially with the window, which our space bounds and number types address.
+Event matrices are the linear representation~\cite{schutzenberger,weighted-automata,mohri} of the weighted
+automaton that adds a skip loop to every state.
+
+
+\para{Synopses for sliding windows.} Smooth and exponential histograms~\cite{smooth,dgim}, also combined with
+sketches~\cite{ecm,garofalakis-keynote}, approximate smooth scalar functions of a window in polylogarithmic
+space. \vsh{} tracks a vector under non-negative integer matrices, with entry-wise ratio or power bounds as the
+invariant.

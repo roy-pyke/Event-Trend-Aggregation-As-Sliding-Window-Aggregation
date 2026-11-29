@@ -1,0 +1,26 @@
+{
+ "avg_duration_min": 14.910787234883529,
+ "dataset": "Citi Bike 2023-07 (time-ordered, SuSe classification)",
+ "dropped_outside_july": 918,
+ "events": 3658659,
+ "key": "start station",
+ "keys": 2020,
+ "rides_in_file": 3659577,
+ "span": 2678267718,
+ "start": "2023-07-01T00:00:00",
+ "ts_unit": "ms",
+ "type_counts": {
+  "A": 13979,
+  "B": 16304,
+  "C": 119469,
+  "D": 126997,
+  "E": 129057,
+  "F": 14388,
+  "G": 4173,
+  "H": 36248,
+  "I": 380644,
+  "J": 2475856,
+  "K": 341544
+ },
+ "value": "ride duration (min)"
+}

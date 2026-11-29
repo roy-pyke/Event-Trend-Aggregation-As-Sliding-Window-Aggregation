@@ -1,0 +1,90 @@
+[
+ {
+  "exp": "e2b",
+  "query": "ABCD",
+  "tau": 100,
+  "events": 40000,
+  "suse_throughput": 43327.1828447562,
+  "suse_avg_latency_ns": 22056,
+  "suse_final": "1584205",
+  "ours_final": "1584205",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "ABCD",
+  "tau": 300,
+  "events": 20000,
+  "suse_throughput": 5943.730185661578,
+  "suse_avg_latency_ns": 167338,
+  "suse_final": "21811833",
+  "ours_final": "21811833",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "ABCD",
+  "tau": 1000,
+  "events": 8000,
+  "suse_throughput": 657.9957201379019,
+  "suse_avg_latency_ns": 1518909,
+  "suse_final": "304514617",
+  "ours_final": "304514617",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "ABCD",
+  "tau": 3000,
+  "events": 6000,
+  "suse_throughput": 129.1255594953032,
+  "suse_avg_latency_ns": 7743506,
+  "suse_final": "4075501283",
+  "ours_final": "4075501283",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "A(B|C)*D",
+  "tau": 100,
+  "events": 40000,
+  "suse_throughput": 62712.70876962761,
+  "suse_avg_latency_ns": 14901,
+  "suse_final": "22492700115073",
+  "ours_final": "22492700115073",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "A(B|C)*D",
+  "tau": 300,
+  "events": 20000,
+  "suse_throughput": 8341.411757756308,
+  "suse_avg_latency_ns": 118957,
+  "suse_final": "41090188768255694789249274537",
+  "ours_final": "41090188768255694789249274537",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "A(B|C)*D",
+  "tau": 1000,
+  "events": 8000,
+  "suse_throughput": 729.8701470851125,
+  "suse_avg_latency_ns": 1369261,
+  "suse_final": "3959665419990519086683134594189018917799206060683217925022313456409991109846761356",
+  "ours_final": "3959665419990519086683134594189018917799206060683217925022313456409991109846761356",
+  "agree": true
+ },
+ {
+  "exp": "e2b",
+  "query": "A(B|C)*D",
+  "tau": 3000,
+  "events": 6000,
+  "suse_throughput": 132.24510999667484,
+  "suse_avg_latency_ns": 7560832,
+  "suse_final": "6234749663728246119078399766327834258916572517962183176816614852182989289340827143343344095605004024854964106350364924826369808163262169914273073483881297",
+  "ours_final": "38049463638543444764127090682359133385191190893171516804606905661083853819586244688914162685618949847261458720356750369331591074530766232039156020443299524822155171936672005093343000077162853748828012368414426506688216784575313",
+  "agree": false
+ }
+]

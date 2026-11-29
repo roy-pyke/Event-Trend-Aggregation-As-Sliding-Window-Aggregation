@@ -1,0 +1,91 @@
+\pdfoutput=1
+\documentclass[sigconf, nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{amsmath,amsthm}
+\usepackage{graphicx}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,decorations.pathreplacing,calc}
+\usepackage{xurl}
+\usepackage{array}
+
+\newcommand{\sys}{\textsc{Abax}\xspace}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}[1]{M_{#1}}
+\newcommand{\T}[1]{T_{#1}}
+\newcommand{\ez}{e_{z_0}}
+\newcommand{\oneF}{\mathbf{1}_F}
+\newcommand{\rowstack}{\textsc{RowStack}\xspace}
+\newcommand{\rowstackrt}{\textsc{RowStack-RT}\xspace}
+\newcommand{\inverse}{\textsc{Inverse}\xspace}
+\newcommand{\vsh}{\textsc{VSH}\xspace}
+\newcommand{\abaxcore}{\textsc{Abax}-core\xspace}
+\newcommand{\abaxopt}{\textsc{Abax}-Opt\xspace}
+\newcommand{\cnt}{\textsc{Count}}
+\newcommand{\sm}{\textsc{Sum}}
+\newcommand{\avg}{\textsc{Avg}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\newcommand{\answer}{\noindent\textbf{Answer.}\xspace}
+\newcommand{\rpe}{\ensuremath{\psi}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1.tex }
+\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\input{numbers}
+\input{numbers2}
+
+
+\begin{document}
+\raggedbottom
+
+\title{Event Trend Aggregation as Sliding-Window Aggregation}
+\subtitle{Window-Independent Plans for Fine Slides over Large Windows}
+
+\author{Rui Wang}
+\affiliation{%
+  \institution{University of California, Santa Barbara}
+  \city{Santa Barbara}
+  \state{CA}
+  \country{USA}
+}
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\input{intro}
+\input{problem}
+\input{algebra}
+\input{algorithms}
+\input{space}
+\input{plans}
+\input{evaluation}
+\input{related}
+\input{conclusion}
+
+\begin{acks}
+I used generative AI (Claude) extensively. The problem, core idea and experimental design are mine. I built
+the engine, ran the experiments and wrote the proofs together with Claude, and checked the proofs. Claude wrote
+the figure scripts and drafted and edited the text. I take full responsibility for this paper.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

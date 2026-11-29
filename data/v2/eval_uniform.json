@@ -1,0 +1,17 @@
+{
+ "alphabet": "ABCDEFGH",
+ "dataset": "uniform synthetic",
+ "events": 3000000,
+ "rate": 1.0,
+ "span": 3000485,
+ "type_counts": {
+  "A": 374775,
+  "B": 375508,
+  "C": 375051,
+  "D": 374313,
+  "E": 373582,
+  "F": 374901,
+  "G": 376178,
+  "H": 375692
+ }
+}

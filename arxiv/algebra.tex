@@ -1,0 +1,107 @@
+\section{Matches Form a Monoid}
+\label{sec:algebra}
+
+\subsection{The aggregation homomorphism}
+
+For a symbol $c$, let $\T{c} \in \{0,1\}^{Z \times Z}$ be the transition matrix of $\mathcal{D}$ on $c$, i.e.,
+$\T{c}[p,q] = 1$ iff $\delta(p,c) = q$, and define the \emph{event matrix}
+\[
+  \M{c} \;=\; I + \T{c}.
+\]
+The two summands are the two things a partial match can do with an event of type $c$ under
+skip-till-any-match: skip it ($I$) or take it ($\T{c}$). Extend $c \mapsto \M{c}$ to words multiplicatively,
+$\mu(c_1 \cdots c_m) = \M{c_1} \cdots \M{c_m}$ and $\mu$ maps the empty word to $I$.
+
+\begin{lemma}
+\label{lem:count}
+For every word $w = c_1 \cdots c_m$ and all states $p, q$, the entry $\mu(w)[p,q]$ is the number of position sets
+$J \subseteq \{1,\ldots,m\}$ such that $\mathcal{D}$, started in $p$, reads the subsequence $w|_J$ and ends in~$q$.
+\end{lemma}
+\begin{proof}
+By induction on $m$. For $m = 0$, only $J = \emptyset$ exists and it leads from $p$ to $p$. For the step,
+$\mu(wc) = \mu(w) + \mu(w)\T{c}$. The first term counts the sets that do not contain position $m{+}1$. A set
+$J' \cup \{m{+}1\}$ with $J' \subseteq \{1,\ldots,m\}$ ends in $q$ iff $J'$ leads from $p$ to a state $r$ with
+$\delta(r,c) = q$. The state $r$ is determined by $J'$, but several states may have a $c$-transition to $q$, so the
+number of these sets is $\sum_{r\,:\,\delta(r,c)=q} \mu(w)[p,r] = (\mu(w)\T{c})[p,q]$, the second term.
+\end{proof}
+
+A match is a non-empty position set that leads from $z_0$ to an accepting state, so a window with type sequence
+$w$ has $\ez^{\top} \mu(w)\, \oneF - [z_0 \in F]$ matches ($\ez$: unit vector of $z_0$; $\oneF$:
+indicator vector of $F$; the correction removes the empty set). More generally,
+$\rho(w) = \ez^{\top} \mu(w) \in \N^{Z}$ counts the \emph{partial matches} of $w$ (position sets leading from $z_0$) per state; this
+\emph{state-count row} is all a query needs.
+
+\begin{example}
+\label{ex:abc}
+For $\gamma = A B^{*} C$ the DFA has states $z_0 \xrightarrow{A} z_1 \xrightarrow{C} z_2$ with a $B$-loop on
+$z_1$, and
+\[
+\M{A} = \begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},\quad
+\M{B} = \begin{pmatrix}1&0&0\\0&2&0\\0&0&1\end{pmatrix},\quad
+\M{C} = \begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+For the window $w = A\,B\,B\,C$, $\mu(w) = \M{A}\M{B}\M{B}\M{C}$ has first row $(1, 4, 4)$: one empty partial match,
+four partial matches waiting in $z_1$, and four matches ($A$, any subset of the two $B$s, $C$).
+\end{example}
+
+The point of Lemma~\ref{lem:count} is not the dynamic program it encodes (the recurrence
+$\rho(wc) = \rho(w)\M{c}$ is the prefix-counter update of A-Seq and COGRA) but that $\mu$ is a \emph{monoid
+homomorphism} from $(\Sigma^{*}, \cdot)$ into $(\N^{Z\times Z}, \cdot)$: matrices of concatenations multiply,
+\[
+   \mu(uv) = \mu(u)\,\mu(v).
+\]
+The state-count row $\rho(w)$ alone does not compose: it cannot be combined with what comes before $w$, which
+is why prior work keeps one row per possible window start. The matrix $\mu(w)$ also records what $w$ does to
+partial matches \emph{entering} $w$ in each state $p$, exactly the information needed to prepend or remove a prefix.
+
+\begin{theorem}[Reduction to window aggregation]
+\label{thm:reduction}
+Let $w(t)$ be the sequence of event types in $W_\tau(t)$ and, for an event $e_j$, let $w_j^{-}$ be the type sequence
+of the events $e_i$ with $i < j$ and $t_j - t_i \le \tau$. Then
+\begin{align*}
+\cnt\bigl(\mathcal{M}^{\mathrm{win}}_\tau(t)\bigr) &= \rho(w(t))\,\oneF - [z_0 \in F], \\
+\cnt\bigl(\mathcal{M}^{\mathrm{span}}_\tau(t)\bigr) &= \sum_{j\,:\,t_j \le t} \rho(w_j^{-})\, \T{c_j}\, \oneF .
+\end{align*}
+Hence both semantics are answered by maintaining the product of the event matrices over a time-based sliding
+window: sliding-window aggregation in the non-commutative monoid $(\N^{Z\times Z},\cdot)$.
+\end{theorem}
+\begin{proof}
+The first identity is Lemma~\ref{lem:count}. For the second, classify the matches by their last position $j$.
+The matches ending in $j$ with span at most $\tau$ are the sets $J' \cup \{j\}$ where $J'$, possibly empty,
+consists of earlier events within $\tau$ of $t_j$ and leads from $z_0$ to a state $p$ with $\delta(p, c_j) \in F$;
+by the lemma there are $\rho(w_j^{-})\T{c_j}\oneF$ of them.
+\end{proof}
+
+\subsection{Other aggregates and match semantics}
+\label{sec:semiring}
+\label{sec:semantics}
+
+\para{Aggregates.} For a commutative semiring $(K, \oplus, \otimes)$ and weights $\omega(e) \in K$, let
+$\M{e} = I \oplus \omega(e)\,\T{c_e}$. By the same induction, the entry $[p,q]$ of $\prod_i \M{e_i}$ is
+$\bigoplus_{J} \bigotimes_{i \in J} \omega(e_i)$ over the position sets $J$ leading from $p$ to $q$. $\cnt$ uses
+$K = \N$ with $\omega \equiv 1$. $\sm$ and $\avg$ use the expectation semiring~\cite{eisner}, $K = \Q_{\ge 0}[x]/(x^2)$ with
+$\omega(e) = 1 + v_e\,x$: the weights of a set $J$ multiply to $1 + (\sum_{i \in J} v_i)\,x$, so the result holds
+$\sm$ as the coefficient of $x$ and $\cnt$ as the constant term.
+Plans that only multiply apply to every semiring; inversion needs a ring. Our engines implement $\cnt$ in all
+plans, and $\sm$ and $\avg$ in the per-window, recompute and \rowstackrt{} plans (Section~\ref{sec:planspace}) under
+skip-till-any-match and window semantics. \textsc{Min} and \textsc{Max} fit the scheme with a min or max semiring{} but run on generic two-stacks (Section~\ref{sec:generic}) only.
+
+\para{Match semantics.} Skip-till-any-match enters the reduction only through the summand $I$: a partial match
+that skips an event stays where it is. Other semantics change what skipping does. Tag every event of a window as
+\emph{taken} or \emph{skipped}. A match semantics is \emph{regular} if the tagged windows of its matches form a
+regular language that is invariant under adding and removing skipped events at either end. Its minimal DFA has,
+per type $c$, a transition matrix $\T{c}$ for taking and a \emph{skip matrix} $S_c$ for skipping, with
+$S_c[z_0,z_0] = 1$. Accepting runs correspond one-to-one to the matches, and Lemma~\ref{lem:count} and
+Theorem~\ref{thm:reduction} hold with the same proofs for the event matrix $\M{c} = S_c + \T{c}${}.
+\emph{Negation}, as in \textsc{seq}$(A, \neg B, C)$ of A-Seq~\cite{aseq}, forbids events of type $B$ between the
+$A$ and the $C$ of a match: $S_B$ is the identity without the diagonal entry of the state reached after $A$, so
+an arriving $B$ discards the partial matches waiting there. \emph{Skip-till-next-match} and \emph{contiguity},
+COGRA's other two match semantics~\cite{cogra}, have such skip matrices as well.
+Negated elements (\emph{guards}) are types or sets of types. Negation is supported under skip-till-any-match only, and negated
+sub-patterns such as GRETA's \textsc{not seq}$(\cdots)$ are not. In general, an event of type $c$ is relevant iff $\M{c} \neq I$.
+
+
+In all cases the event matrices are non-negative integer matrices with row sums of at most two, so every plan
+that only multiplies applies unchanged (Section~\ref{sec:algorithms}). We implement all three
+match semantics and negation. \inverse{} (Section~\ref{sec:inverse}) covers skip-till-any-match only.
+Under negation and contiguity a zero row makes $\M{c}$ singular.

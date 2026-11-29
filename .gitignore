@@ -1,0 +1,26 @@
+# builds
+build/
+baselines/suse/build/
+# fetched third-party sources and data (scripts/setup_suse.sh)
+third_party/
+# generated streams (scripts/prepare_data.py); provenance and checksums are tracked
+data/*.stream
+data/*.probs
+# scratch files of experiments/run.py
+results/_*
+# LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+# arXiv upload package (paper/make_arxiv.py)
+paper/arxiv_extended/
+paper/arxiv_extended.zip
+# Python, editors, macOS
+__pycache__/
+*.pyc
+.DS_Store

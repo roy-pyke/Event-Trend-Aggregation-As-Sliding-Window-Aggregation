@@ -1,0 +1,25 @@
+diff --git a/src/nfa.cpp b/src/nfa.cpp
+index 557a7a4..b566cc7 100644
+--- a/src/nfa.cpp
++++ b/src/nfa.cpp
+@@ -65,7 +65,11 @@ void nfa::eliminate_epsilon_transitions()
+ 			if(auto it=state.transitions.find(epsilon_symbol); it!=state.transitions.end())
+ 			{
+ 				changed = true;
+-				auto& target_ids = it->second;
++				// Portability fix: the loop body may insert into this very set
++				// (epsilon edges of merged states), which invalidates iterators of an
++				// unordered_set (UB; breaks under libc++). Iterate over a snapshot; the
++				// outer fixpoint loop still picks up newly added epsilon targets.
++				const auto target_ids = it->second;
+ 				for(auto to_merge_id: target_ids)
+ 				{
+ 					merged_per_state[state_id].insert(to_merge_id);
+@@ -292,6 +296,7 @@ namespace suse
+ 		const auto new_end_id = to_close.states_.size()+1;
+ 		
+ 		state new_start;
++		new_start.is_final = false; // portability fix: upstream leaves this bool uninitialised (UB; breaks under clang)
+ 		new_start.transitions[nfa::epsilon_symbol].insert(old_initial_id);
+ 		new_start.transitions[nfa::epsilon_symbol].insert(new_end_id);
+ 		to_close.initial_state_id_ = new_initial_id;

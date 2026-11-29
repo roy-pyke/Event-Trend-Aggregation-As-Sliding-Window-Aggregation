@@ -1,0 +1,19 @@
+# alpha = 0, beta = 1: predictions are operation counts per relevant event
+perwindow/xfloat 0 1
+perwindow/bigint 0 1
+perwindow/u128 0 1
+perstart/xfloat 0 1
+perstart/bigint 0 1
+perstart/u128 0 1
+recompute/xfloat 0 1
+recompute/bigint 0 1
+recompute/u128 0 1
+rowstack/xfloat 0 1
+rowstack/bigint 0 1
+rowstack/u128 0 1
+rowstackrt/xfloat 0 1
+rowstackrt/bigint 0 1
+rowstackrt/u128 0 1
+inverse/xfloat 0 1
+inverse/bigint 0 1
+inverse/u128 0 1

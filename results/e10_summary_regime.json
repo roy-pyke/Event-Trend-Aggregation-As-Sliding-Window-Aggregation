@@ -1,0 +1,206 @@
+[
+ {
+  "exp": "e10",
+  "query": "E(H|K)*E",
+  "summary": 500,
+  "tau": 1000,
+  "events": 60000,
+  "window": 287,
+  "truth_final_log10": 73.18119821080684,
+  "exact_bytes": 22728,
+  "exact_throughput": 56057323.3,
+  "suse_final_log10": 70.3577567059359,
+  "suse_throughput": 1832.2856752597045,
+  "suse_wall_s": 32.751641035079956,
+  "suse_median_gap_log10": 2.815756888910613,
+  "suse_exceeds": 0,
+  "vsh_0.05": {
+   "lo_log10": 73.18035080534844,
+   "hi_log10": 73.18206215364907,
+   "bytes": 5606,
+   "held": 141,
+   "throughput": 50625816.6,
+   "bracket_all": true
+  },
+  "vsh_0.01": {
+   "lo_log10": 73.1810052906166,
+   "hi_log10": 73.18163078820133,
+   "bytes": 10862,
+   "held": 285,
+   "throughput": 50437838.4,
+   "bracket_all": true
+  },
+  "vsh_rule": "repairA",
+  "vsh_previous": {
+   "vsh_0.05": {
+    "lo_log10": 73.18033930750775,
+    "hi_log10": 73.19142126170678,
+    "bytes": 5606,
+    "held": 141,
+    "throughput": 51309459.0,
+    "bracket_all": true
+   },
+   "vsh_0.01": {
+    "lo_log10": 73.1810052906166,
+    "hi_log10": 73.18163078820133,
+    "bytes": 10643,
+    "held": 279,
+    "throughput": 49607275.2,
+    "bracket_all": true
+   }
+  }
+ },
+ {
+  "exp": "e10",
+  "query": "E(H|K)*E",
+  "summary": 500,
+  "tau": 2500,
+  "events": 60000,
+  "window": 651,
+  "truth_final_log10": 148.58721980607365,
+  "exact_bytes": 28344,
+  "exact_throughput": 59803125.7,
+  "suse_final_log10": 142.38731239097396,
+  "suse_throughput": 1108.8519134706075,
+  "suse_wall_s": 54.115084171295166,
+  "suse_median_gap_log10": 17.679662593921705,
+  "suse_exceeds": 0,
+  "vsh_0.05": {
+   "lo_log10": 148.583923977962,
+   "hi_log10": 149.5068751477115,
+   "bytes": 7212,
+   "held": 185,
+   "throughput": 47799244.9,
+   "bracket_all": true
+  },
+  "vsh_0.01": {
+   "lo_log10": 148.584493448446,
+   "hi_log10": 148.58972993235025,
+   "bytes": 14585,
+   "held": 387,
+   "throughput": 47929714.0,
+   "bracket_all": true
+  },
+  "vsh_rule": "repairA",
+  "vsh_previous": {
+   "vsh_0.05": {
+    "lo_log10": 148.583923977962,
+    "hi_log10": 149.50728074318542,
+    "bytes": 6701,
+    "held": 171,
+    "throughput": 47639499.9,
+    "bracket_all": true
+   },
+   "vsh_0.01": {
+    "lo_log10": 148.5844934463388,
+    "hi_log10": 148.58973156152462,
+    "bytes": 14877,
+    "held": 395,
+    "throughput": 47614325.4,
+    "bracket_all": true
+   }
+  }
+ },
+ {
+  "exp": "e10",
+  "query": "E(H|K)*E",
+  "summary": 500,
+  "tau": 5000,
+  "events": 60000,
+  "window": 1121,
+  "truth_final_log10": 265.16095840685773,
+  "exact_bytes": 39000,
+  "exact_throughput": 61198448.5,
+  "suse_final_log10": 146.30830192289977,
+  "suse_throughput": 295.193264207775,
+  "suse_wall_s": 203.26516199111938,
+  "suse_median_gap_log10": 126.38591044464636,
+  "suse_exceeds": 0,
+  "vsh_0.05": {
+   "lo_log10": 264.0893433241957,
+   "hi_log10": 272.81909213863634,
+   "bytes": 7942,
+   "held": 205,
+   "throughput": 48314041.4,
+   "bracket_all": true
+  },
+  "vsh_0.01": {
+   "lo_log10": 264.16579662112014,
+   "hi_log10": 265.2676857166829,
+   "bytes": 16410,
+   "held": 437,
+   "throughput": 48374107.5,
+   "bracket_all": true
+  },
+  "vsh_rule": "repairA",
+  "vsh_previous": {
+   "vsh_0.05": {
+    "lo_log10": 264.08929976635943,
+    "hi_log10": 275.8361858293232,
+    "bytes": 7650,
+    "held": 197,
+    "throughput": 47615873.8,
+    "bracket_all": true
+   },
+   "vsh_0.01": {
+    "lo_log10": 264.1657964073888,
+    "hi_log10": 265.2676857166829,
+    "bytes": 16118,
+    "held": 429,
+    "throughput": 48062479.4,
+    "bracket_all": true
+   }
+  }
+ },
+ {
+  "exp": "e10",
+  "query": "E(H|K)*E",
+  "summary": 500,
+  "tau": 10000,
+  "events": 60000,
+  "window": 2005,
+  "truth_final_log10": 503.0768242401302,
+  "exact_bytes": 53552,
+  "exact_throughput": 65991426.4,
+  "suse_final_log10": 146.30830192289977,
+  "suse_throughput": 293.4245167397658,
+  "suse_wall_s": 204.4937288761139,
+  "suse_median_gap_log10": 364.30178423293745,
+  "suse_exceeds": 0,
+  "vsh_0.05": {
+   "lo_log10": 498.05588383938215,
+   "hi_log10": 519.0324861738052,
+   "bytes": 9110,
+   "held": 237,
+   "throughput": 49401382.3,
+   "bracket_all": true
+  },
+  "vsh_0.01": {
+   "lo_log10": 501.0905613616064,
+   "hi_log10": 503.29895889775133,
+   "bytes": 19038,
+   "held": 509,
+   "throughput": 48701300.6,
+   "bracket_all": true
+  },
+  "vsh_rule": "repairA",
+  "vsh_previous": {
+   "vsh_0.05": {
+    "lo_log10": 496.28665247671495,
+    "hi_log10": 513.1515140299267,
+    "bytes": 9110,
+    "held": 237,
+    "throughput": 48237987.4,
+    "bracket_all": true
+   },
+   "vsh_0.01": {
+    "lo_log10": 501.0905613616064,
+    "hi_log10": 503.29895889775133,
+    "bytes": 20936,
+    "held": 561,
+    "throughput": 47582868.4,
+    "bracket_all": true
+   }
+  }
+ }
+]

@@ -1,0 +1,865 @@
+
+\begin{thebibliography}{54}
+
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[\protect\citeauthoryear{Agrawal, Diao, Gyllstrom, and
+  Immerman}{Agrawal et~al\mbox{.}}{2008}]%
+        {sase+}
+\bibfield{author}{\bibinfo{person}{Jagrati Agrawal}, \bibinfo{person}{Yanlei
+  Diao}, \bibinfo{person}{Daniel Gyllstrom}, {and} \bibinfo{person}{Neil
+  Immerman}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Efficient Pattern Matching over Event Streams}. In
+  \bibinfo{booktitle}{\emph{ACM SIGMOD International Conference on Management
+  of Data (SIGMOD)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY,
+  USA}, \bibinfo{pages}{147--160}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1376616.1376634}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{{Apache Flink}}{{Apache Flink}}{2021}]%
+        {flinkcep}
+\bibfield{author}{\bibinfo{person}{{Apache Flink}}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{FlinkCEP} -- Complex Event Processing for {Flink}}.
+\newblock \bibinfo{howpublished}{Apache Flink 1.14 documentation,
+  \url{https://nightlies.apache.org/flink/flink-docs-release-1.14/docs/libs/cep/}}.
+\newblock
+\newblock
+\shownote{Accessed 20 November 2026.}
+
+
+\bibitem[\protect\citeauthoryear{{Apache Flink}}{{Apache Flink}}{2026}]%
+        {flink-docs-windows}
+\bibfield{author}{\bibinfo{person}{{Apache Flink}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Windows}.
+\newblock \bibinfo{howpublished}{Apache Flink 2.3 documentation, DataStream
+  API,
+  \url{https://nightlies.apache.org/flink/flink-docs-release-2.3/docs/dev/datastream/operators/windows/}}.
+\newblock
+\newblock
+\shownote{Accessed 20 November 2026.}
+
+
+\bibitem[\protect\citeauthoryear{Basin, Klaedtke, and Z{\u a}linescu}{Basin
+  et~al\mbox{.}}{2015}]%
+        {basin15}
+\bibfield{author}{\bibinfo{person}{David Basin}, \bibinfo{person}{Felix
+  Klaedtke}, {and} \bibinfo{person}{Eugen Z{\u a}linescu}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Greedily Computing Associative Aggregations on
+  Sliding Windows}.
+\newblock \bibinfo{journal}{\emph{{Information Processing Letters}}}
+  \bibinfo{volume}{115}, \bibinfo{number}{2} (\bibinfo{year}{2015}),
+  \bibinfo{pages}{186--192}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1016/j.ipl.2014.09.009}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Bourhis, Capelli, Mengel, and Riveros}{Bourhis
+  et~al\mbox{.}}{2025}]%
+        {bourhis-dynamic}
+\bibfield{author}{\bibinfo{person}{Pierre Bourhis}, \bibinfo{person}{Florent
+  Capelli}, \bibinfo{person}{Stefan Mengel}, {and} \bibinfo{person}{Cristian
+  Riveros}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Dynamic Direct Access of {MSO} Query Evaluation
+  over Strings}. In \bibinfo{booktitle}{\emph{International Conference on
+  Database Theory (ICDT)}} \emph{(\bibinfo{series}{LIPIcs})},
+  Vol.~\bibinfo{volume}{328}. \bibinfo{publisher}{Schloss Dagstuhl --
+  Leibniz-Zentrum f{\"u}r Informatik}, \bibinfo{address}{Dagstuhl, Germany},
+  \bibinfo{pages}{26:1--26:18}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4230/LIPIcs.ICDT.2025.26}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Bourhis, Riveros, and Salas}{Bourhis
+  et~al\mbox{.}}{2026}]%
+        {acel}
+\bibfield{author}{\bibinfo{person}{Pierre Bourhis}, \bibinfo{person}{Cristian
+  Riveros}, {and} \bibinfo{person}{Amaranta Salas}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{A Formal Query Language and Automata Model for
+  Aggregation in Complex Event Recognition}. In
+  \bibinfo{booktitle}{\emph{International Conference on Database Theory
+  (ICDT)}} \emph{(\bibinfo{series}{LIPIcs})}, Vol.~\bibinfo{volume}{365}.
+  \bibinfo{publisher}{Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  \bibinfo{address}{Dagstuhl, Germany}, \bibinfo{pages}{15:1--15:20}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4230/LIPIcs.ICDT.2026.15}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Braverman and Ostrovsky}{Braverman and
+  Ostrovsky}{2007}]%
+        {smooth}
+\bibfield{author}{\bibinfo{person}{Vladimir Braverman} {and}
+  \bibinfo{person}{Rafail Ostrovsky}.} \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Smooth Histograms for Sliding Windows}. In
+  \bibinfo{booktitle}{\emph{IEEE Symposium on Foundations of Computer Science
+  (FOCS)}}. \bibinfo{publisher}{IEEE Computer Society}, \bibinfo{address}{Los
+  Alamitos, CA, USA}, \bibinfo{pages}{283--293}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/FOCS.2007.55}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Bucchi, Grez, Quintana, Riveros, and
+  Vansummeren}{Bucchi et~al\mbox{.}}{2022}]%
+        {core}
+\bibfield{author}{\bibinfo{person}{Marco Bucchi}, \bibinfo{person}{Alejandro
+  Grez}, \bibinfo{person}{Andr{\'e}s Quintana}, \bibinfo{person}{Cristian
+  Riveros}, {and} \bibinfo{person}{Stijn Vansummeren}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{CORE}: A Complex Event Recognition Engine}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{15}, \bibinfo{number}{9} (\bibinfo{year}{2022}),
+  \bibinfo{pages}{1951--1964}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3538598.3538615}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{{Citi Bike}}{{Citi Bike}}{2026}]%
+        {citibike}
+\bibfield{author}{\bibinfo{person}{{Citi Bike}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Citi Bike System Data}.
+\newblock \bibinfo{howpublished}{\url{https://citibikenyc.com/system-data}}.
+\newblock
+\newblock
+\shownote{Trip data of July 2023, NYCBS Data Use Policy. Accessed 20 November
+  2026.}
+
+
+\bibitem[\protect\citeauthoryear{Datar, Gionis, Indyk, and Motwani}{Datar
+  et~al\mbox{.}}{2002}]%
+        {dgim}
+\bibfield{author}{\bibinfo{person}{Mayur Datar}, \bibinfo{person}{Aristides
+  Gionis}, \bibinfo{person}{Piotr Indyk}, {and} \bibinfo{person}{Rajeev
+  Motwani}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Maintaining Stream Statistics over Sliding
+  Windows}.
+\newblock \bibinfo{journal}{\emph{{SIAM Journal on Computing}}}
+  \bibinfo{volume}{31}, \bibinfo{number}{6} (\bibinfo{year}{2002}),
+  \bibinfo{pages}{1794--1813}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1137/S0097539701398363}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Droste, Kuich, and Vogler}{Droste
+  et~al\mbox{.}}{2009}]%
+        {weighted-automata}
+\bibfield{editor}{\bibinfo{person}{Manfred Droste}, \bibinfo{person}{Werner
+  Kuich}, {and} \bibinfo{person}{Heiko Vogler}} (Eds.).
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Handbook of Weighted Automata}}.
+\newblock \bibinfo{publisher}{Springer}, \bibinfo{address}{Berlin, Heidelberg}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-642-01492-5}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Eisner}{Eisner}{2002}]%
+        {eisner}
+\bibfield{author}{\bibinfo{person}{Jason Eisner}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Parameter Estimation for Probabilistic Finite-State
+  Transducers}. In \bibinfo{booktitle}{\emph{Annual Meeting of the Association
+  for Computational Linguistics (ACL)}}. \bibinfo{publisher}{Association for
+  Computational Linguistics}, \bibinfo{address}{Philadelphia, PA, USA},
+  \bibinfo{pages}{1--8}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3115/1073083.1073085}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Frischbier, Tahir, Doblander, Hormann, Mayer,
+  and Jacobsen}{Frischbier et~al\mbox{.}}{2022}]%
+        {debs22gc}
+\bibfield{author}{\bibinfo{person}{Sebastian Frischbier},
+  \bibinfo{person}{Jawad Tahir}, \bibinfo{person}{Christoph Doblander},
+  \bibinfo{person}{Arne Hormann}, \bibinfo{person}{Ruben Mayer}, {and}
+  \bibinfo{person}{Hans-Arno Jacobsen}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Detecting Trading Trends in Financial Tick Data:
+  The {DEBS} 2022 Grand Challenge}. In \bibinfo{booktitle}{\emph{ACM
+  International Conference on Distributed and Event-based Systems (DEBS)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{132--138}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3524860.3539645}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Ganardi, Hucke, and Lohrey}{Ganardi
+  et~al\mbox{.}}{2016}]%
+        {ganardi-querying}
+\bibfield{author}{\bibinfo{person}{Moses Ganardi}, \bibinfo{person}{Danny
+  Hucke}, {and} \bibinfo{person}{Markus Lohrey}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Querying Regular Languages over Sliding Windows}.
+  In \bibinfo{booktitle}{\emph{IARCS Annual Conference on Foundations of
+  Software Technology and Theoretical Computer Science (FSTTCS)}}
+  \emph{(\bibinfo{series}{LIPIcs})}, Vol.~\bibinfo{volume}{65}.
+  \bibinfo{publisher}{Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  \bibinfo{address}{Dagstuhl, Germany}, \bibinfo{pages}{18:1--18:14}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2016.18}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Ganardi, Hucke, Lohrey, Mamouras, and
+  Starikovskaya}{Ganardi et~al\mbox{.}}{2025}]%
+        {ganardi-trichotomy}
+\bibfield{author}{\bibinfo{person}{Moses Ganardi}, \bibinfo{person}{Danny
+  Hucke}, \bibinfo{person}{Markus Lohrey}, \bibinfo{person}{Konstantinos
+  Mamouras}, {and} \bibinfo{person}{Tatiana Starikovskaya}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Regular Languages in the Sliding Window Model}.
+\newblock \bibinfo{journal}{\emph{TheoretiCS}}  \bibinfo{volume}{4}, Article
+  \bibinfo{articleno}{8} (\bibinfo{year}{2025}), \bibinfo{numpages}{75}~pages.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.46298/theoretics.25.8}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Ganardi, Jachiet, Lohrey, and
+  Schwentick}{Ganardi et~al\mbox{.}}{2022}]%
+        {ganardi-lowlatency}
+\bibfield{author}{\bibinfo{person}{Moses Ganardi}, \bibinfo{person}{Louis
+  Jachiet}, \bibinfo{person}{Markus Lohrey}, {and} \bibinfo{person}{Thomas
+  Schwentick}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Low-Latency Sliding Window Algorithms for Formal
+  Languages}. In \bibinfo{booktitle}{\emph{IARCS Annual Conference on
+  Foundations of Software Technology and Theoretical Computer Science
+  (FSTTCS)}} \emph{(\bibinfo{series}{LIPIcs})}, Vol.~\bibinfo{volume}{250}.
+  \bibinfo{publisher}{Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  \bibinfo{address}{Dagstuhl, Germany}, \bibinfo{pages}{38:1--38:23}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.38}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Garofalakis}{Garofalakis}{2025}]%
+        {garofalakis-keynote}
+\bibfield{author}{\bibinfo{person}{Minos Garofalakis}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{A Bird's-Eye View of Complex Streaming Data
+  Analytics}. In \bibinfo{booktitle}{\emph{ACM International Conference on
+  Distributed and Event-based Systems (DEBS)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{3--4}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3701717.3733848}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Gomes, Oliveirinha, Cardoso, and
+  Bizarro}{Gomes et~al\mbox{.}}{2021}]%
+        {railgun}
+\bibfield{author}{\bibinfo{person}{Ana~Sofia Gomes}, \bibinfo{person}{Jo{\~a}o
+  Oliveirinha}, \bibinfo{person}{Pedro Cardoso}, {and} \bibinfo{person}{Pedro
+  Bizarro}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Railgun: Managing Large Streaming Windows under
+  {MAD} Requirements}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{14}, \bibinfo{number}{12} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{3069--3082}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3476311.3476384}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Granlund and {the GMP development
+  team}}{Granlund and {the GMP development team}}{2023}]%
+        {gmp}
+\bibfield{author}{\bibinfo{person}{Torbj{\"o}rn Granlund} {and}
+  \bibinfo{person}{{the GMP development team}}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{GNU MP}: The {GNU} Multiple Precision Arithmetic
+  Library}.
+\newblock \bibinfo{howpublished}{\url{https://gmplib.org}}.
+\newblock
+\newblock
+\shownote{Version 6.3.0.}
+
+
+\bibitem[\protect\citeauthoryear{Grez, Mazowiecki, Pilipczuk, Puppis, and
+  Riveros}{Grez et~al\mbox{.}}{2021}]%
+        {grez-sliding}
+\bibfield{author}{\bibinfo{person}{Alejandro Grez}, \bibinfo{person}{Filip
+  Mazowiecki}, \bibinfo{person}{Micha{\l} Pilipczuk}, \bibinfo{person}{Gabriele
+  Puppis}, {and} \bibinfo{person}{Cristian Riveros}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Dynamic Data Structures for Timed Automata
+  Acceptance}. In \bibinfo{booktitle}{\emph{International Symposium on
+  Parameterized and Exact Computation (IPEC)}}
+  \emph{(\bibinfo{series}{LIPIcs})}, Vol.~\bibinfo{volume}{214}.
+  \bibinfo{publisher}{Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  \bibinfo{address}{Dagstuhl, Germany}, \bibinfo{pages}{20:1--20:18}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4230/LIPIcs.IPEC.2021.20}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Higham}{Higham}{2002}]%
+        {higham}
+\bibfield{author}{\bibinfo{person}{Nicholas~J. Higham}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{Accuracy and Stability of Numerical
+  Algorithms} (\bibinfo{edition}{2nd} ed.)}.
+\newblock \bibinfo{publisher}{SIAM}, \bibinfo{address}{Philadelphia, PA, USA}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1137/1.9780898718027}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Hirzel, Schneider, and Tangwongsan}{Hirzel
+  et~al\mbox{.}}{2017}]%
+        {swag-tutorial}
+\bibfield{author}{\bibinfo{person}{Martin Hirzel}, \bibinfo{person}{Scott
+  Schneider}, {and} \bibinfo{person}{Kanat Tangwongsan}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Sliding-Window Aggregation Algorithms: Tutorial}.
+  In \bibinfo{booktitle}{\emph{ACM International Conference on Distributed and
+  Event-based Systems (DEBS)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New
+  York, NY, USA}, \bibinfo{pages}{11--14}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3093742.3095107}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{{IBM}}{{IBM}}{2026}]%
+        {ibm-swag}
+\bibfield{author}{\bibinfo{person}{{IBM}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Sliding Window Aggregators: Reference Implementations
+  of Sliding Window Aggregation Algorithms}.
+\newblock
+  \bibinfo{howpublished}{\url{https://github.com/IBM/sliding-window-aggregators}}.
+\newblock
+\newblock
+\shownote{Apache License 2.0. Accessed 20 November 2026.}
+
+
+\bibitem[\protect\citeauthoryear{Kechinov}{Kechinov}{2019}]%
+        {rees46}
+\bibfield{author}{\bibinfo{person}{Michael Kechinov}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \bibinfo{title}{{eCommerce} Behavior Data from Multi Category Store}.
+\newblock \bibinfo{howpublished}{Kaggle dataset,
+  \url{https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store}}.
+\newblock
+\newblock
+\shownote{Version 8, 9 December 2019. Data collected by the Open CDP project of
+  REES46 Marketing Platform, \url{https://rees46.com}. Accessed 20 November
+  2026.}
+
+
+\bibitem[\protect\citeauthoryear{Klaedtke}{Klaedtke}{2023}]%
+        {klaedtke-patent}
+\bibfield{author}{\bibinfo{person}{Felix Klaedtke}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{Efficient Stream Processing with Data Aggregations in
+  a Sliding Window over Out-of-Order Data Streams}.
+\newblock \bibinfo{howpublished}{US Patent 11,809,430 B2,
+  \url{https://patents.google.com/patent/US11809430B2/en}}.
+\newblock
+\newblock
+\shownote{Assignee NEC Corporation. Filed 28 February 2020, granted 7 November
+  2023.}
+
+
+\bibitem[\protect\citeauthoryear{Krishnamurthy, Wu, and Franklin}{Krishnamurthy
+  et~al\mbox{.}}{2006}]%
+        {krishnamurthy06}
+\bibfield{author}{\bibinfo{person}{Sailesh Krishnamurthy},
+  \bibinfo{person}{Chung Wu}, {and} \bibinfo{person}{Michael~J. Franklin}.}
+  \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{On-the-fly Sharing for Streamed Aggregation}. In
+  \bibinfo{booktitle}{\emph{ACM SIGMOD International Conference on Management
+  of Data (SIGMOD)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY,
+  USA}, \bibinfo{pages}{623--634}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1142473.1142543}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Li, Maier, Tufte, Papadimos, and Tucker}{Li
+  et~al\mbox{.}}{2005a}]%
+        {panes}
+\bibfield{author}{\bibinfo{person}{Jin Li}, \bibinfo{person}{David Maier},
+  \bibinfo{person}{Kristin Tufte}, \bibinfo{person}{Vassilis Papadimos}, {and}
+  \bibinfo{person}{Peter~A. Tucker}.} \bibinfo{year}{2005}\natexlab{a}.
+\newblock \showarticletitle{No Pane, No Gain: Efficient Evaluation of
+  Sliding-Window Aggregates over Data Streams}.
+\newblock \bibinfo{journal}{\emph{SIGMOD Record}} \bibinfo{volume}{34},
+  \bibinfo{number}{1} (\bibinfo{year}{2005}), \bibinfo{pages}{39--44}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1058150.1058158}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Li, Maier, Tufte, Papadimos, and Tucker}{Li
+  et~al\mbox{.}}{2005b}]%
+        {li05windows}
+\bibfield{author}{\bibinfo{person}{Jin Li}, \bibinfo{person}{David Maier},
+  \bibinfo{person}{Kristin Tufte}, \bibinfo{person}{Vassilis Papadimos}, {and}
+  \bibinfo{person}{Peter~A. Tucker}.} \bibinfo{year}{2005}\natexlab{b}.
+\newblock \showarticletitle{Semantics and Evaluation Techniques for Window
+  Aggregates in Data Streams}. In \bibinfo{booktitle}{\emph{ACM SIGMOD
+  International Conference on Management of Data (SIGMOD)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{311--322}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1066157.1066193}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Ma, Lei, Poppe, and Rundensteiner}{Ma
+  et~al\mbox{.}}{2022}]%
+        {gloria}
+\bibfield{author}{\bibinfo{person}{Lei Ma}, \bibinfo{person}{Chuan Lei},
+  \bibinfo{person}{Olga Poppe}, {and} \bibinfo{person}{Elke~A. Rundensteiner}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{Gloria}: Graph-based Sharing Optimizer for Event
+  Trend Aggregation}. In \bibinfo{booktitle}{\emph{ACM SIGMOD International
+  Conference on Management of Data (SIGMOD)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1122--1135}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3514221.3526145}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Maslen and Rockmore}{Maslen and
+  Rockmore}{2025}]%
+        {maslen-rockmore}
+\bibfield{author}{\bibinfo{person}{David~K. Maslen} {and}
+  \bibinfo{person}{Daniel~N. Rockmore}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{How to Compute a Moving Sum}.
+\newblock \bibinfo{howpublished}{arXiv:2509.00537 [cs.DS]. Monograph, 170
+  pages; version 2 of 12 February 2026}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.48550/arXiv.2509.00537}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Mateescu, Salomaa, Salomaa, and Yu}{Mateescu
+  et~al\mbox{.}}{2001}]%
+        {parikh-matrix}
+\bibfield{author}{\bibinfo{person}{Alexandru Mateescu}, \bibinfo{person}{Arto
+  Salomaa}, \bibinfo{person}{Kai Salomaa}, {and} \bibinfo{person}{Sheng Yu}.}
+  \bibinfo{year}{2001}\natexlab{}.
+\newblock \showarticletitle{A Sharpening of the {Parikh} Mapping}.
+\newblock \bibinfo{journal}{\emph{RAIRO -- Theoretical Informatics and
+  Applications}} \bibinfo{volume}{35}, \bibinfo{number}{6}
+  (\bibinfo{year}{2001}), \bibinfo{pages}{551--564}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1051/ita:2001131}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Mei and Madden}{Mei and Madden}{2009}]%
+        {zstream}
+\bibfield{author}{\bibinfo{person}{Yuan Mei} {and} \bibinfo{person}{Samuel
+  Madden}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{{ZStream}: A Cost-based Query Processor for
+  Adaptively Detecting Composite Events}. In \bibinfo{booktitle}{\emph{ACM
+  SIGMOD International Conference on Management of Data (SIGMOD)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{193--206}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1559845.1559867}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Miltersen, Nisan, Safra, and
+  Wigderson}{Miltersen et~al\mbox{.}}{1998}]%
+        {mnsw}
+\bibfield{author}{\bibinfo{person}{Peter~Bro Miltersen}, \bibinfo{person}{Noam
+  Nisan}, \bibinfo{person}{Shmuel Safra}, {and} \bibinfo{person}{Avi
+  Wigderson}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{On Data Structures and Asymmetric Communication
+  Complexity}.
+\newblock \bibinfo{journal}{\emph{{Journal of Computer and System Sciences}}}
+  \bibinfo{volume}{57}, \bibinfo{number}{1} (\bibinfo{year}{1998}),
+  \bibinfo{pages}{37--49}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1006/jcss.1998.1577}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Mohri}{Mohri}{2002}]%
+        {mohri}
+\bibfield{author}{\bibinfo{person}{Mehryar Mohri}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Semiring Frameworks and Algorithms for
+  Shortest-Distance Problems}.
+\newblock \bibinfo{journal}{\emph{Journal of Automata, Languages and
+  Combinatorics}} \bibinfo{volume}{7}, \bibinfo{number}{3}
+  (\bibinfo{year}{2002}), \bibinfo{pages}{321--350}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.25596/jalc-2002-321}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Papapetrou, Garofalakis, and
+  Deligiannakis}{Papapetrou et~al\mbox{.}}{2012}]%
+        {ecm}
+\bibfield{author}{\bibinfo{person}{Odysseas Papapetrou}, \bibinfo{person}{Minos
+  Garofalakis}, {and} \bibinfo{person}{Antonios Deligiannakis}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Sketch-based Querying of Distributed Sliding-Window
+  Data Streams}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{5}, \bibinfo{number}{10} (\bibinfo{year}{2012}),
+  \bibinfo{pages}{992--1003}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/2336664.2336672}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Poppe, Lei, Ma, Rozet, and
+  Rundensteiner}{Poppe et~al\mbox{.}}{2021}]%
+        {hamlet}
+\bibfield{author}{\bibinfo{person}{Olga Poppe}, \bibinfo{person}{Chuan Lei},
+  \bibinfo{person}{Lei Ma}, \bibinfo{person}{Allison Rozet}, {and}
+  \bibinfo{person}{Elke~A. Rundensteiner}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{To Share, or not to Share Online Event Trend
+  Aggregation Over Bursty Event Streams}. In \bibinfo{booktitle}{\emph{ACM
+  SIGMOD International Conference on Management of Data (SIGMOD)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1452--1464}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3448016.3452785}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Poppe, Lei, Rundensteiner, and Maier}{Poppe
+  et~al\mbox{.}}{2017}]%
+        {greta}
+\bibfield{author}{\bibinfo{person}{Olga Poppe}, \bibinfo{person}{Chuan Lei},
+  \bibinfo{person}{Elke~A. Rundensteiner}, {and} \bibinfo{person}{David
+  Maier}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{{GRETA}: Graph-based Real-time Event Trend
+  Aggregation}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{11}, \bibinfo{number}{1} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{80--92}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3151113.3151120}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Poppe, Lei, Rundensteiner, and Maier}{Poppe
+  et~al\mbox{.}}{2019}]%
+        {cogra}
+\bibfield{author}{\bibinfo{person}{Olga Poppe}, \bibinfo{person}{Chuan Lei},
+  \bibinfo{person}{Elke~A. Rundensteiner}, {and} \bibinfo{person}{David
+  Maier}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Event Trend Aggregation Under Rich Event Matching
+  Semantics}. In \bibinfo{booktitle}{\emph{ACM SIGMOD International Conference
+  on Management of Data (SIGMOD)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{555--572}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3299869.3319862}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Poppe, Rozet, Lei, Rundensteiner, and
+  Maier}{Poppe et~al\mbox{.}}{2018}]%
+        {sharon}
+\bibfield{author}{\bibinfo{person}{Olga Poppe}, \bibinfo{person}{Allison
+  Rozet}, \bibinfo{person}{Chuan Lei}, \bibinfo{person}{Elke~A. Rundensteiner},
+  {and} \bibinfo{person}{David Maier}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{Sharon}: Shared Online Event Sequence
+  Aggregation}. In \bibinfo{booktitle}{\emph{IEEE International Conference on
+  Data Engineering (ICDE)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{address}{Piscataway, NJ, USA}, \bibinfo{pages}{737--748}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/ICDE.2018.00072}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Purtzel, Akili, K{\"u}hne, and
+  Weidlich}{Purtzel et~al\mbox{.}}{2025}]%
+        {dipsum}
+\bibfield{author}{\bibinfo{person}{Steven Purtzel}, \bibinfo{person}{Samira
+  Akili}, \bibinfo{person}{Marc~Sebastian K{\"u}hne}, {and}
+  \bibinfo{person}{Matthias Weidlich}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{DIPSUM}: Distributed Pattern Summaries for
+  Efficient {CEP} Aggregates}. In \bibinfo{booktitle}{\emph{ACM International
+  Conference on Distributed and Event-based Systems (DEBS)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{21--32}.
+\newblock
+\showISBNx{979-8-4007-1332-3}
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3701717.3730551}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Purtzel and Weidlich}{Purtzel and
+  Weidlich}{2025}]%
+        {suse}
+\bibfield{author}{\bibinfo{person}{Steven Purtzel} {and}
+  \bibinfo{person}{Matthias Weidlich}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{SuSe}: Summary Selection for Regular Expression
+  Subsequence Aggregation over Streams}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Management of
+  Data}} \bibinfo{volume}{3}, \bibinfo{number}{3} (\bibinfo{year}{2025}),
+  \bibinfo{pages}{1--27}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3725359}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Qi, Cao, Ray, and Rundensteiner}{Qi
+  et~al\mbox{.}}{2014}]%
+        {aseq}
+\bibfield{author}{\bibinfo{person}{Yingmei Qi}, \bibinfo{person}{Lei Cao},
+  \bibinfo{person}{Medhabi Ray}, {and} \bibinfo{person}{Elke~A.
+  Rundensteiner}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Complex Event Analytics: Online Aggregation of
+  Stream Sequence Patterns}. In \bibinfo{booktitle}{\emph{ACM SIGMOD
+  International Conference on Management of Data (SIGMOD)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{229--240}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/2588555.2593684}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Riveros, {Van Sint Jan}, and Vrgo{\v
+  c}}{Riveros et~al\mbox{.}}{2023}]%
+        {rematch}
+\bibfield{author}{\bibinfo{person}{Cristian Riveros},
+  \bibinfo{person}{Nicol{\'a}s {Van Sint Jan}}, {and} \bibinfo{person}{Domagoj
+  Vrgo{\v c}}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{REmatch}: A Novel Regex Engine for Finding All
+  Matches}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{16}, \bibinfo{number}{11} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{2792--2804}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3611479.3611488}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Rozet, Poppe, Lei, and Rundensteiner}{Rozet
+  et~al\mbox{.}}{2020}]%
+        {muse}
+\bibfield{author}{\bibinfo{person}{Allison Rozet}, \bibinfo{person}{Olga
+  Poppe}, \bibinfo{person}{Chuan Lei}, {and} \bibinfo{person}{Elke~A.
+  Rundensteiner}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{Muse}: Multi-query Event Trend Aggregation}. In
+  \bibinfo{booktitle}{\emph{ACM International Conference on Information and
+  Knowledge Management (CIKM)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{2193--2196}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3340531.3412138}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Sch{\"u}tzenberger}{Sch{\"u}tzenberger}{1961}]%
+        {schutzenberger}
+\bibfield{author}{\bibinfo{person}{Marcel-Paul Sch{\"u}tzenberger}.}
+  \bibinfo{year}{1961}\natexlab{}.
+\newblock \showarticletitle{On the Definition of a Family of Automata}.
+\newblock \bibinfo{journal}{\emph{Information and Control}}
+  \bibinfo{volume}{4}, \bibinfo{number}{2--3} (\bibinfo{year}{1961}),
+  \bibinfo{pages}{245--270}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1016/S0019-9958(61)80020-X}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Tangwongsan, Hirzel, and
+  Schneider}{Tangwongsan et~al\mbox{.}}{2017}]%
+        {daba}
+\bibfield{author}{\bibinfo{person}{Kanat Tangwongsan}, \bibinfo{person}{Martin
+  Hirzel}, {and} \bibinfo{person}{Scott Schneider}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Low-Latency Sliding-Window Aggregation in
+  Worst-Case Constant Time}. In \bibinfo{booktitle}{\emph{ACM International
+  Conference on Distributed and Event-based Systems (DEBS)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{66--77}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/3093742.3093925}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Tangwongsan, Hirzel, and
+  Schneider}{Tangwongsan et~al\mbox{.}}{2019}]%
+        {fiba}
+\bibfield{author}{\bibinfo{person}{Kanat Tangwongsan}, \bibinfo{person}{Martin
+  Hirzel}, {and} \bibinfo{person}{Scott Schneider}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Optimal and General Out-of-Order Sliding-Window
+  Aggregation}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{12}, \bibinfo{number}{10} (\bibinfo{year}{2019}),
+  \bibinfo{pages}{1167--1180}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3339490.3339499}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Tangwongsan, Hirzel, and
+  Schneider}{Tangwongsan et~al\mbox{.}}{2021}]%
+        {daba-journal}
+\bibfield{author}{\bibinfo{person}{Kanat Tangwongsan}, \bibinfo{person}{Martin
+  Hirzel}, {and} \bibinfo{person}{Scott Schneider}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{In-Order Sliding-Window Aggregation in Worst-Case
+  Constant Time}.
+\newblock \bibinfo{journal}{\emph{The VLDB Journal}} \bibinfo{volume}{30},
+  \bibinfo{number}{6} (\bibinfo{year}{2021}), \bibinfo{pages}{933--957}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s00778-021-00668-3}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Tangwongsan, Hirzel, Schneider, and
+  Wu}{Tangwongsan et~al\mbox{.}}{2015}]%
+        {flatfat}
+\bibfield{author}{\bibinfo{person}{Kanat Tangwongsan}, \bibinfo{person}{Martin
+  Hirzel}, \bibinfo{person}{Scott Schneider}, {and} \bibinfo{person}{Kun-Lung
+  Wu}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{General Incremental Sliding-Window Aggregation}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{8}, \bibinfo{number}{7} (\bibinfo{year}{2015}),
+  \bibinfo{pages}{702--713}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/2752939.2752940}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Traub, Grulich, {Rodr{\'i}guez Cu{\'e}llar},
+  Bre{\ss}, Katsifodimos, Rabl, and Markl}{Traub et~al\mbox{.}}{2019}]%
+        {scotty}
+\bibfield{author}{\bibinfo{person}{Jonas Traub}, \bibinfo{person}{Philipp~M.
+  Grulich}, \bibinfo{person}{Alejandro {Rodr{\'i}guez Cu{\'e}llar}},
+  \bibinfo{person}{Sebastian Bre{\ss}}, \bibinfo{person}{Asterios
+  Katsifodimos}, \bibinfo{person}{Tilmann Rabl}, {and} \bibinfo{person}{Volker
+  Markl}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Efficient Window Aggregation with General Stream
+  Slicing}. In \bibinfo{booktitle}{\emph{International Conference on Extending
+  Database Technology (EDBT)}}. \bibinfo{publisher}{OpenProceedings.org},
+  \bibinfo{pages}{97--108}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.5441/002/edbt.2019.10}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Turin}{Turin}{2001}]%
+        {turin-patent}
+\bibfield{author}{\bibinfo{person}{William Turin}.}
+  \bibinfo{year}{2001}\natexlab{}.
+\newblock \bibinfo{title}{Decoding Input Symbols to Input/Output Hidden
+  {Markoff} Models}.
+\newblock \bibinfo{howpublished}{US Patent 6,226,613 B1,
+  \url{https://patents.google.com/patent/US6226613B1/en}}.
+\newblock
+\newblock
+\shownote{Assignee AT\&T Corp. Filed 30 October 1998, granted 1 May 2001.}
+
+
+\bibitem[\protect\citeauthoryear{van Dongen}{van Dongen}{2017}]%
+        {bpi2017}
+\bibfield{author}{\bibinfo{person}{Boudewijn van Dongen}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \bibinfo{title}{{BPI} Challenge 2017}.
+\newblock \bibinfo{howpublished}{4TU.ResearchData, Eindhoven University of
+  Technology}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Wilkes and Reiss}{Wilkes and Reiss}{2011}]%
+        {google-trace}
+\bibfield{author}{\bibinfo{person}{John Wilkes} {and} \bibinfo{person}{Charles
+  Reiss}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \bibinfo{title}{{ClusterData} 2011 Traces}.
+\newblock
+  \bibinfo{howpublished}{\url{https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md}}.
+\newblock
+\newblock
+\shownote{Trace clusterdata-2011-2, version 2.1, CC-BY 4.0.}
+
+
+\bibitem[\protect\citeauthoryear{Wu, Diao, and Rizvi}{Wu et~al\mbox{.}}{2006}]%
+        {sase}
+\bibfield{author}{\bibinfo{person}{Eugene Wu}, \bibinfo{person}{Yanlei Diao},
+  {and} \bibinfo{person}{Shariq Rizvi}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{High-Performance Complex Event Processing over
+  Streams}. In \bibinfo{booktitle}{\emph{ACM SIGMOD International Conference on
+  Management of Data (SIGMOD)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{407--418}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1142473.1142520}
+\showDOI{\tempurl}
+
+
+\end{thebibliography}

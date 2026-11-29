@@ -1,0 +1,18 @@
+diff --git a/src/summary_selector.cpp b/src/summary_selector.cpp
+index 011fc2a..854ef30 100644
+--- a/src/summary_selector.cpp
++++ b/src/summary_selector.cpp
+@@ -28,7 +28,13 @@
+ #include <vector>
+ 
+ using nanoseconds = std::chrono::nanoseconds;
++#if defined(SUSE_UNBOUNDED_COUNTERS)  // arbitrary-precision match counters: no wrap-around at any window size
++using counter_type = boost::multiprecision::cpp_int;
++#elif defined(SUSE_WIDE_COUNTERS)     // 512-bit match counters (the 128-bit ones wrap around on the NASDAQ benchmark)
++using counter_type = boost::multiprecision::uint512_t;
++#else                                 // authors' original choice
+ using counter_type = boost::multiprecision::uint128_t;
++#endif
+ 
+ template <> struct fmt::formatter<counter_type>: fmt::ostream_formatter {}; // enables fmt::print to print values of boost::multiprecision::uint128_t
+ 

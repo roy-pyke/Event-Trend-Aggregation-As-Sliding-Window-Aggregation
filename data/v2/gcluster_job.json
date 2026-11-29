@@ -1,0 +1,32 @@
+{
+ "dataset": "Google cluster trace 2011, task_events parts 00000-00029",
+ "dropped": 277321,
+ "events": 16321760,
+ "key": "job",
+ "keys": 38606,
+ "span": 150335621,
+ "ts_unit": "ms",
+ "type_counts": {
+  "C": 5363895,
+  "E": 868823,
+  "F": 2742000,
+  "K": 695940,
+  "L": 144,
+  "N": 1174031,
+  "P": 14,
+  "S": 5476433,
+  "U": 480
+ },
+ "types": {
+  "C": "SCHEDULE",
+  "E": "EVICT",
+  "F": "FAIL",
+  "K": "KILL",
+  "L": "LOST",
+  "N": "FINISH",
+  "P": "UPDATE_PENDING",
+  "S": "SUBMIT",
+  "U": "UPDATE_RUNNING"
+ },
+ "value": "CPU request"
+}

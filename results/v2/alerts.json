@@ -1,0 +1,106 @@
+[
+ {
+  "theta_quantile": 0.99,
+  "theta_log2": 131.0391767702162,
+  "slide_ms": 1000,
+  "episodes": 13994,
+  "missed": 0,
+  "miss_rate": 0.0,
+  "delay_mean_ms": 0.0,
+  "delay_p90_ms": 0.0
+ },
+ {
+  "theta_quantile": 0.99,
+  "theta_log2": 131.0391767702162,
+  "slide_ms": 10000,
+  "episodes": 13994,
+  "missed": 6419,
+  "miss_rate": 0.458696584250393,
+  "delay_mean_ms": 3481.4521452145214,
+  "delay_p90_ms": 8000.0
+ },
+ {
+  "theta_quantile": 0.99,
+  "theta_log2": 131.0391767702162,
+  "slide_ms": 60000,
+  "episodes": 13994,
+  "missed": 10144,
+  "miss_rate": 0.7248820923252822,
+  "delay_mean_ms": 21182.597402597403,
+  "delay_p90_ms": 47000.0
+ },
+ {
+  "theta_quantile": 0.99,
+  "theta_log2": 131.0391767702162,
+  "slide_ms": 300000,
+  "episodes": 13994,
+  "missed": 12368,
+  "miss_rate": 0.8838073460054309,
+  "delay_mean_ms": 78143.29643296433,
+  "delay_p90_ms": 199000.0
+ },
+ {
+  "theta_quantile": 0.999,
+  "theta_log2": 155.07030560778844,
+  "slide_ms": 1000,
+  "episodes": 1494,
+  "missed": 0,
+  "miss_rate": 0.0,
+  "delay_mean_ms": 0.0,
+  "delay_p90_ms": 0.0
+ },
+ {
+  "theta_quantile": 0.999,
+  "theta_log2": 155.07030560778844,
+  "slide_ms": 10000,
+  "episodes": 1494,
+  "missed": 701,
+  "miss_rate": 0.46921017402945114,
+  "delay_mean_ms": 3702.3959646910466,
+  "delay_p90_ms": 8000.0
+ },
+ {
+  "theta_quantile": 0.999,
+  "theta_log2": 155.07030560778844,
+  "slide_ms": 60000,
+  "episodes": 1494,
+  "missed": 1079,
+  "miss_rate": 0.7222222222222222,
+  "delay_mean_ms": 25269.87951807229,
+  "delay_p90_ms": 52000.0
+ },
+ {
+  "theta_quantile": 0.999,
+  "theta_log2": 155.07030560778844,
+  "slide_ms": 300000,
+  "episodes": 1494,
+  "missed": 1269,
+  "miss_rate": 0.8493975903614458,
+  "delay_mean_ms": 76911.11111111111,
+  "delay_p90_ms": 161000.0
+ },
+ {
+  "metric": "precision@10",
+  "slide_ms": 1000,
+  "mean": 1.0,
+  "points": 5489
+ },
+ {
+  "metric": "precision@10",
+  "slide_ms": 10000,
+  "mean": 0.8455274184733104,
+  "points": 5489
+ },
+ {
+  "metric": "precision@10",
+  "slide_ms": 60000,
+  "mean": 0.7056840954636546,
+  "points": 5489
+ },
+ {
+  "metric": "precision@10",
+  "slide_ms": 300000,
+  "mean": 0.5302787392967754,
+  "points": 5489
+ }
+]

@@ -1,0 +1,19 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Event trend aggregation over a sliding window is sliding-window aggregation: an event is a matrix, a window is a
+product, and expiry removes a left factor. This yields plans whose arithmetic operations per event, beyond those per
+result, do not depend on window and slide: amortised for \rowstack, in the worst case for \rowstackrt{} while the
+window's event count varies by at most a constant factor, and for \inverse{} on invertible event matrices in exact arithmetic.
+Operands have up to $\Theta(m)$ bits for exact Kleene counts. The plans are exact for finite languages while counts fit in 128-bit integers; in floating point \rowstack{} and \rowstackrt{} guarantee about
+ten digits for windows of a million events (at least thirteen observed up to $10^{5}$ events). Exact counts need linear space; their
+magnitude fits in polylogarithmic space.
+
+The counters of prior work are plans too: for coarse slides they are often fastest, although their cost grows with $k$, and \abaxopt{}
+often selects them there.
+At the finest slides of the main queries of five real streams it is \realFineSpeedMin{} to \realFineSpeedMax{} times
+faster than the fastest prior plan, and within 10\% of the fastest plan of the same number type on
+\selWithinTen\% of held-out, mostly synthetic settings.{}
+Open problems are adjacent-event predicates, negated sub-patterns, using exact plans for float answers,
+and switching plans mid-query.
+\label{body-end}%

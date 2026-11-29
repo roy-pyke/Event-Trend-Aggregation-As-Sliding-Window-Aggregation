@@ -1,0 +1,343 @@
+\section{Evaluation}
+\label{sec:evaluation}
+
+RQ1: fine slides. RQ2: plan selection. RQ3: window independence. RQ4: summaries.
+
+\subsection{Setup}
+\label{sec:exp-setup}
+
+\para{Implementation.} \sys is a header-only C++20 library, tested against a big-integer oracle, with engines generic in the number
+type: wrap-around 64- and 128-bit integers, GMP integers~\cite{gmp}, \texttt{double} and the extended-exponent
+float (ext.\ float) of Section~\ref{sec:numbers}.
+
+
+\para{Systems compared.} (i)~Third-party code: SuSe~\cite{suse} (authors' code with two fixes for undefined behaviour; 512-bit counters, as 128 bits
+overflow, and arbitrary-precision ones where 512 bits do) and TwoStacksLite, DABA and FiBA~\cite{fiba} of the IBM
+library~\cite{ibm-swag} on lifted $n\times n$ matrices.
+(ii)~Plans of prior work in our library: per-window (GRETA/COGRA-style), per-start
+(A-Seq-style) and per-event (SuSe-style) counters, recompute, generic two-stacks.
+(iii)~\abaxcore{}, which buffers every relevant event, and \abaxopt{}, the selector over the plans of Table~\ref{tab:plans}.
+\rowstackrt{} is shown where window independence matters.
+
+GRETA's prototype\footnote{\url{https://github.com/olgapoppe/GRETA}} has no slide, and its A-Seq baseline counts prefixes but never
+expires them; we found no public implementation of COGRA. GRETA and COGRA also support adjacent-event predicates, which \sys{} does not. Our per-window baseline is COGRA's coarsest granularity, without
+GRETA's event graph. A-Seq supports sequence patterns without Kleene closure; for Kleene queries our per-start
+baseline exists only because we generalised start-event marking to automata.
+
+\begin{table}[t]
+\caption{Real streams and their queries, the main query first.}
+\label{tab:streams}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+stream & key & events & events/key & queries \\
+\midrule
+Citi Bike rides~\cite{citibike} & none & \dataCbEvents & -- & $E(H|K)^{*}E$, $(E|B|F)^{+}CEHF$ \\
+Google cluster~\cite{google-trace} & job & \dataGcEvents & \dataGcEventsPerKey & $SC^{+}(F|E)$, $C(E|F)C(E|F)C$ \\
+REES46 clicks~\cite{rees46} & user & \dataReEvents & \dataReEventsPerKey & $V^{+}C^{+}P$, $C(V|C)^{*}P$ \\
+DEBS 2022 trades~\cite{debs22gc} & ticker & \dataDeEvents & \dataDeEventsPerKey & $D^{+}U^{+}$, $U(U|F)^{*}D(D|F)^{*}U$ \\
+BPI 2017 loans~\cite{bpi2017} & case & \dataBpEvents & \dataBpEventsPerKey & $F(GF)^{+}$, $L(M|N)^{+}R$ \\
+\bottomrule
+\multicolumn{5}{@{}l}{Citi Bike (July 2023, SuSe's classes): $E$ long ride at a busy station, $H$ short ride at a} \\
+\multicolumn{5}{@{}l}{central one, $K$ other long casual ride. Google: $S$ submit, $C$ schedule, $F$ fail, $E$ evict.} \\
+\multicolumn{5}{@{}l}{REES46: view, cart, purchase. DEBS: up, down, flat tick. BPI: one type per activity.}
+\end{tabular}
+\end{table}
+
+\para{Data and queries.} Table~\ref{tab:streams} lists the real streams and queries. We also use synthetic
+streams and the SuSe benchmark (NASDAQ quotes, Citi Bike rides), whose Citi Bike stream is in the row order of the
+published file, not in time order. We use it only in RQ4, with windows in
+its own time units; all other Citi Bike experiments use our time-ordered conversion. A tick direction
+compares, at ingestion, a trade with its ticker's previous trade; it is not a predicate between the events of a
+match. Every plan emits a result per key with a non-empty window at every slide boundary.
+
+
+\para{Methodology and conventions.} Apple M4 Pro (24\,GB), clang~17 with~\texttt{-O3}. By default, runs use one
+thread and the ext.\ float (\inverse: exact integers).
+Throughput: stream events per second in the steady state, after the first full window. Slow plans stop after a
+time \emph{budget}. A plan whose first window does not fill within 30\,s is drawn \emph{hollow} and left out of
+all ratios (\methUnfilled{} runs) but those of the restricted selectors in Figure~\ref{fig:sel}, which count it as a miss. Captions name other causes of hollow markers. The \emph{memory guard} withholds per-window counters where $k$ rows per live
+key would exceed 14\,GB in total. A \emph{cross} marks a plan not run or timed out. A \emph{slide ladder} is one
+query and window over decreasing slides. Runs under 8\,s that the budget did not stop, and all latency runs, are run
+three times (Figure~\ref{fig:tail}b: five) in separate processes; we report the median (median spread \methSpreadMedian\%).
+Slide ladders, calibration and Table~\ref{tab:mem} are single runs; rerun ladder settings differ by \methFreshRealAgreeMedian\% in
+the median. All admitted plans' result digests agree to nine digits (\methDigestAgree{} configurations). RQ4's SuSe-benchmark
+numbers cover whole streams, like SuSe's; Table~\ref{tab:mem} covers a prefix.
+
+\para{Threats to validity.} One laptop. Timed runs use one thread.
+Other concurrent jobs ran at background priority, which macOS keeps on the four efficiency cores.
+
+\subsection{RQ1: Cost and benefit of fine slides}
+\label{sec:exp-fresh}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/v2_real_body}
+\caption{Events per second against $k$ on five real streams: window semantics, main queries of
+Table~\ref{tab:streams}. Markers: the window used for $k \le 60$ (circle) and that of the finest-slide
+comparison (square). Grey band: $k \le 60$, the settings of prior work. Cross:
+not run (memory guard). Factor: \abaxopt{} over the fastest prior plan at the finest slide. \abaxopt{}
+can lie above \rowstackrt: it runs per-window counters or recompute at small $k$ and mostly the amortised
+\rowstack{} beyond.}
+\label{fig:real}
+\end{figure*}
+
+\begin{table}[t]
+\caption{What a coarse slide loses: DEBS 2022, $D^{+}U^{+}$ per ticker, $\tau = 5$\,min. Alert episodes (runs of
+one-second boundaries above the threshold) missed with the threshold at the 99.9th or 99th percentile of
+one-second-slide counts; delay of those detected at the 99.9th; mean precision@10 of the top ten tickers; events/s (per-window:
+GRETA/COGRA-style).}
+\label{tab:alerts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{missed (\%)} & \multicolumn{2}{c}{delay (s)} & P@10 & \multicolumn{2}{c}{events/s} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){8-9}
+slide & $k$ & 99.9 & 99 & mean & p90 & (\%) & per-window & \abaxopt \\
+\midrule
+\tablerows{table2_alerts}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\answer Refining the slide of a 24-hour window from 12 hours to one second slows per-window counters
+\freshCbDayPwDrop-fold and \rowstackrt{} \freshCbDayCoreFlat-fold
+(Figure~\ref{fig:teaser}). A coarse slide loses alerts: a 5-minute tumbling window misses
+\alertMissTumbling\% of the episodes that a one-second slide reports
+(Table~\ref{tab:alerts}).
+
+\para{Refining the slide} (Figure~\ref{fig:teaser}). On this Citi Bike ladder \abaxopt{} starts at the
+per-window rate and slows \freshCbDayOptFlat-fold down to 1\,s. Below a slide of \freshCbInterArrival\,s, results outnumber
+relevant events, and every plan pays per result.
+One core keeps up with the stream's real rate: replaying a day at $s = 1$\,s takes about
+\tailCpuPwDay{} of CPU time with per-window counters (a prefix mean) and \tailCpuRtDay{} with \rowstackrt{}{}.
+
+\para{Finest slides on five streams} (Figure~\ref{fig:real}). At the finest slide of each main query \abaxopt{} is
+\realFineSpeedMin{} to \realFineSpeedMax{} times faster than the fastest plan of prior work (BPI 2017:
+\realFineSpeedBp; Citi Bike: \realFineSpeedCb).
+Each factor is taken on the largest window where every plan that ran filled its first window; these settings
+reach $k = \realKMax$.
+There the fastest prior plan is per-start counters, with $m_s n$ operations per result. \rowstackrt{} alone is
+\realFineCoreSpeedMin{} to \realFineCoreSpeedMax{} times faster than it. On Citi Bike most of this factor comes
+from the reduction itself: on our matrices the best algorithm of the IBM library is only \ablTotalSpeedMin{} to
+\ablTotalSpeedMax{} times slower than \rowstackrt{} on the workloads of Table~\ref{tab:abl}. On REES46
+and BPI 2017 a window holds few events per key, and every plan pays mostly for results, up to
+\realResultsPerEventMax{} results per stream event. In the grey band of Figure~\ref{fig:real} ($k \le 60$, the
+settings of prior work), per-window counters often lead, because their cost, which grows with $k$, is still low; Section~\ref{sec:exp-select} gives the numbers
+under ``Where prior plans win''.
+
+\para{What a coarse slide loses} (Table~\ref{tab:alerts}). An alert is raised when a ticker's 5-minute count
+reaches the 99.9th percentile of all one-second-slide counts. A 10-second slide misses \alertMissTen\%
+of the alert episodes. The tumbling window misses \alertMissTumbling\%, all shorter than 5\,min.{}
+
+
+\subsection{RQ2: Plan selection}
+\label{sec:exp-select}
+\label{sec:exp-slide}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/v2_sel}
+\caption{Share of the \selGridPoints{} held-out settings within a given regret (time of the selected plan's run over
+the fastest plan's, minus one): \abaxopt{} and its restriction to the new or to the prior plans. Dotted curve:
+\abaxopt{} with exact answers.}
+\label{fig:sel}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/v2_scal}
+\caption{Events per second on a uniform synthetic stream. (a, b) Span semantics, $\tau$ from $10^{2}$ to
+$10^{6}$ events; (c, d) window semantics, $\tau = 10^{5}$ events, grey band $k \le 60$. \abaxopt{} (float
+answers) runs per-window counters at small $k$, \rowstack{} otherwise (hence above \rowstackrt); \inverse:
+128-bit integers (finite language only) and big ones. Cross: timeout; hollow: window not filled.}
+\label{fig:scal}
+\end{figure*}
+
+\answer In \selWithinTen\% of \selGridPoints{} held-out settings, \abaxopt{} is within 10\% of the
+fastest plan for the requested number type, at worst \selRegretMax\% slower.{}
+With the prior or the new plans only, the same selector is within 10\% in \selOldWithinTen\% and
+\selNewWithinTen\% of the settings, respectively.
+
+\para{Held-out grid} (Figure~\ref{fig:sel}). The median regret is
+\selRegretMedian\%.{} {} The settings share no query, window length or stream instance
+with the calibration (Section~\ref{sec:plans-cost}). They are mostly synthetic: five queries on another uniform
+stream, windows of $10^{2}$ to $10^{5}$ events, slides from one event to half the window, window and span semantics, float
+and exact answers. On Citi Bike the regret is at most
+\selCitiRegretMax\%.
+
+\para{Prior or new plans alone.} Restricted to the plans of prior work, the selector is at
+least \selOldRegretMax{} times slower than the fastest plan in its worst setting; restricted to the new plans, at least
+\selNewRegretMax{} times. \abaxopt{} borrows: in \selChosenPriorShare\% of the settings it runs a plan of
+prior work, otherwise \rowstack{} or \inverse, never \rowstackrt.
+
+\para{Where prior plans win.} For $k \le 60$, the settings of prior work, per-window counters
+(GRETA/COGRA-style) reach \realPriorPwOverCoreMin{} to \realPriorPwOverCoreMax{} times the rate of \rowstackrt{}
+on the real streams (Figure~\ref{fig:real}).
+GRETA and COGRA, unlike \sys, also handle adjacent-event predicates; our per-window baseline is COGRA's coarsest
+granularity. \abaxopt{} often selects per-window counters in these settings and is within
+\realGlobalOptRegretMax\% of the fastest plan on the unpartitioned stream (Citi Bike).
+On partitioned streams its worst case is a near-tie
+(\realKeyedWorstPriorSetting): it chose \realKeyedWorstPriorChosen, and per-window counters are
+\realKeyedWorstPriorRatio{} times faster.{} They keep $k$ rows per live key, so the memory guard stops them at fine
+slides.
+On the synthetic stream (Figure~\ref{fig:scal}c, d) they are \scalSlidePwOverRtKTwoSeq{} times
+faster than \rowstackrt{} at $k = 2$ on $ABCD$ and \scalSlidePwOverRtKTwoKleene{} times on
+$A(B|C)^{*}D$.{}
+With float answers \rowstackrt{} is ahead from $k = \scalSlideCrossSeq$ on $ABCD$ and
+$k = \scalSlideCrossKleene$ on $A(B|C)^{*}D$; 128-bit \inverse{} is ahead of float per-window counters from
+$k = \scalSlideCrossInvSeq$ on $ABCD$ (128-bit per-window counters are faster still there).{}
+In the grid's worst case{} \abaxopt{} chose \selWorstChosen, but \selWorstBest{} counters are fastest: at
+$k = 10$ their cost, which grows with $k$, is low.
+Like COGRA and A-Seq, per-window and per-start counters buffer no events, whereas the new plans buffer every
+relevant event.
+
+
+\para{Limits of the selector.} Float answers exclude \inverse, unsound in floating point
+(Section~\ref{sec:numbers}). On $ABCD$, the grid's finite language, 128-bit \inverse{} is up to \selFloatInvGapMax{} times faster than float
+\abaxopt.
+
+
+\para{Partitioned queries.} On \realKeyedFilled{} real settings \abaxopt{} reaches a median of \realKeyedOptMedian{}
+of the fastest plan's rate (separate runs, hence above 1). It reaches at least $0.95$ of that rate in
+\realKeyedOptWithinFive{} settings and \realKeyedOptMin{} at worst; a further setting, where a plan did not fill
+its first window, is left out.
+It mostly selects per-window counters where they are fastest, and per-start counters where those are
+(REES46, $C(V|C)^{*}P$, $k = 10$ and $60$). A-Seq has no Kleene closure; this baseline exists only through our
+generalisation. The settings below $0.95$ are near-ties of \rowstackrt{} and \rowstack{} at one-second slides,
+$V^{+}C^{+}P$ on REES46 at $k = 10$ (a near-tie) and both BPI 2017 queries at $k = 10$ (mispredictions); in the last
+three it chose recompute, but per-window counters ($k$ rows per key, no events) are faster.
+Beyond the settings of prior work it is at most \realKeyedOptCostPct\% slower than
+\rowstackrt.{}
+With statistics from the middle of the stream on, the choice is unchanged in \oosMidSame{} of the
+\oosSettings{} settings, and with the prefix cut at the middle (a change only on BPI 2017) in \oosHalfSame.
+Every changed choice that lowers the rate is a near-tie (predicted costs within \oosLossTieMaxPct\%), and in both
+variants the median is \oosMedianMin{} of the fastest plan's rate{}.
+
+\subsection{RQ3: Window independence and its price}
+\label{sec:exp-latency}
+\label{sec:exp-window}
+\label{sec:exp-ablation}
+
+\begin{table}[t]
+\caption{Ablation from the IBM library on lifted matrices to \rowstackrt{} (ext.\ float): events per second and
+state. NASDAQ: $A(B|C)^{*}D$, span, $\tau = 10^{5}$; Citi Bike: $E(H|K)^{*}E$, $\tau = 1$\,d, $s = 1$\,s;
+uniform: $A(B|C)^{*}DE(F|G)^{*}H$, $\tau = 10^{5}$, $s = 1$. The library does not report its memory; its state
+counts one padded matrix per element. Lower part: generic two-stacks with a $z_0$-row query, then steps (1)--(3) of
+Section~\ref{sec:rowstack}, one per row.}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{NASDAQ, $n = 3$} & \multicolumn{2}{c}{Citi Bike, $n = 3$} & \multicolumn{2}{c}{uniform, $n = 5$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+plan & ev./s & state & ev./s & state & ev./s & state \\
+\midrule
+\tablerows{table2_abl}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/v2_tail}
+\caption{Time per event. (a) Against percentile: Citi Bike, $E(H|K)^{*}E$, window semantics,
+$\tau = 1$\,d, $s = 1$\,s; hollow: below a \tailTick{} tick. (b) Against DFA states $n$: a pop of \rowstackrt{} on a bursty stream; maximum: per pop the least of five runs.}
+\label{fig:tail}
+\end{figure}
+
+\answer On $ABCD$ under span semantics, \rowstackrt{} sustains \scalRtMinSeq{} to \scalRtMaxSeq{} events per second
+for windows of $10^{2}$ to $10^{6}$ events (Figure~\ref{fig:scal}a). Its speed comes from the row query and
+near-identity matrices; on the workloads of Table~\ref{tab:abl} the worst-case bound costs \ablRtCostPctMin{} to \ablRtCostPctMax\% of the rate.
+
+\para{Window size} (Figure~\ref{fig:scal}a, b). \inverse{} with big integers slows
+from \scalInvBigMaxKleene{} to \scalInvBigMinKleene{} events per second on $A(B|C)^{*}D$ as the window grows.
+
+\para{Ablation} (Table~\ref{tab:abl}). \rowstackrt{} is \ablTotalSpeedMin{} to \ablTotalSpeedMax{} times faster
+than the IBM library's best algorithm, general-purpose code used as intended on a black-box operator. It
+needs a factor of \ablTotalRssMin{} to \ablTotalRssMax{} less peak resident memory{}. On the
+uniform workload the row query gains a factor of \ablStepRow{} over TwoStacksLite, partly from the code base, and
+the near-identity matrices a factor of \ablStepElem. Chunking then shrinks the state by a factor of \ablChunkMemMin{} to
+\ablChunkMemMax{} at a similar rate, and de-amortisation costs \ablRtCostPctMin{} to \ablRtCostPctMax\% of the rate, for the bound of
+Theorem~\ref{thm:rt}.
+
+
+\para{Time per event} (Figure~\ref{fig:tail}). On Citi Bike the
+99.99th-percentile time per event is \tailRtPFour{} for \rowstackrt, \tailRsPFour{} for \rowstack{} and
+\tailPwPFour{} for per-window counters.{} Maxima include scheduling noise.
+On the bursty stream the row chain cuts the slowest pop
+against a matrix tail from $n = \burstPopMaxRatioFrom$ on, by a factor of \burstPopMaxRatioBig{} at $n = \burstStatesBig$
+(\burstPopLateRatioBig{} from $2\tau$ on), at a
+\burstPopPNineNineRatioBig{} times higher 99th percentile (median run) and up to \burstChainThrCostPctMax\% less throughput.
+
+\para{Other aggregates and match semantics.}\label{sec:exp-semantics}\label{sec:exp-further}
+\sm{} and \avg{} cost \aggOverheadMin{} to \aggOverheadMax{} times \cnt{} on Citi Bike. Negation and other match
+semantics change only the event matrices (Section~\ref{sec:semantics}): on three negation queries at $\tau = 10^{5}$, \rowstackrt{} is
+\semNegSpeedMin{} to \semNegSpeedMax{} times faster than per-start counters (A-Seq-style).
+
+
+\subsection{RQ4: Exact answers versus summaries}
+\label{sec:exp-suse}
+\label{sec:exp-numeric}
+\label{sec:exp-vsh}
+
+\begin{table}[t]
+\caption{Windows beyond the summary size: first 40{,}000 events of SuSe's Citi Bike stream, $E(H|K)^{*}E$, span
+semantics, $\tau$ in benchmark time units, time-to-live = stream length; $m$: largest number of relevant events
+in a window; SuSe: authors' code; \rowstackrt{} in ext.\ float. Peak resident memory, engine state (not reported
+by SuSe), median error (SuSe) or certified width (\vsh) in orders of magnitude, events per second.}
+\label{tab:mem}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrlrrrr@{}}
+\toprule
+$\tau$ & $m$ & engine & RSS MB & state kB & orders & events/s \\
+\midrule
+\tablerows{table2_mem}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\answer In Table~\ref{tab:mem}, beyond its size, a summary is \memSuseGapMin{} to \memSuseGapMax{} orders of magnitude off;
+where the buffer is large, the histogram certifies the magnitude.{} On SuSe's benchmark, exact answers are \headSpeedLo{} to
+\headSpeedHi{} times faster than its authors' summaries, owing to code bases.
+
+\para{Accuracy of summaries.} On NASDAQ and Citi Bike, SuSe's evaluation compares its summary only with FIFO and
+random summaries; it compares with the true count only on synthetic streams of 2{,}000 events. Its authors keep an event in the summary for a time-to-live equal to the stream length. Then
+the median ratio of SuSe's count to the true count is between about $1$ and $10^{\suseRecallWorst}$ on NASDAQ,
+and between $10^{\cbRecallBest}$ and $10^{\cbRecallWorst}$ on SuSe's Citi Bike{}. With a
+time-to-live of $\tau$, SuSe is mostly exact but slower.
+SuSe selects events by benefit for summaries smaller than the stream; its benefit estimate assumes that a window fits
+into the summary. Its authors used whole-stream summaries as ground truth on synthetic streams and set the
+time-to-live to at least the stream length, never to the window.
+
+\para{Throughput.} \inverse{} with exact integers is \suseFastSpeedupMin{} to \suseFastSpeedupMax{} times faster
+than the fastest SuSe configuration on NASDAQ and \cbFastSpeedupMin{} to \cbFastSpeedupMax{} times on SuSe's Citi
+Bike. This is on our machine, where the authors' code runs two to three orders of magnitude faster than in their
+paper. Our speed-up reflects code bases, not window algorithms: these windows hold at most a few hundred
+events, and at this size per-start counters in our library rival \inverse, which reaches
+\benchPsRatioMin{} to \benchPsRatioMax{} times their rate. We concede this parity; it is not inherent: A-Seq
+cannot evaluate these Kleene queries, the per-start baseline exists only through our generalisation, and its cost
+grows linearly with the window. At $\tau = 10^{5}$ it is \scalPsSlowSeq{} times slower than \rowstackrt{} on
+$ABCD$ and \scalPsSlowKleene{} times on $A(B|C)^{*}D$ (Figure~\ref{fig:scal}a, b).
+
+\para{Beyond the summary size} (Table~\ref{tab:mem}). Where the window exceeds the summary
+($\tau = 4{,}000$ and $16{,}000$), the summary's count is a median \memSuseGapMin{} to \memSuseGapMax{} orders of magnitude
+too low. \rowstackrt{} needs less resident memory than the summary, and the histogram certifies the count within
+\memVshWidthMax{} orders of magnitude in \memVshBytesMax\,kB of state. At $\tau = 1{,}000$ the window fits and the
+summary is accurate in the median.{}
+
+
+\para{Certified magnitude.} Where the buffer is too big, the histogram helps: its
+state grows only with $\log m$. For $A(B|C)^{*}D$ at $\tau = \vshTauMax$ (\magDigitCount-digit
+counts), the buffered engine needs \magExactMB\,MB. The histogram (power bounds, $\eps = 0.01$)
+uses \magFineKB\,kB, a factor of \magFineRatio{} less, certifying the exponent within \magFineWidth\%. In
+\vshAllBracket{} \vshRuns{} runs, its interval holds the buffered engine's total. They cover five
+queries, windows of $10^{3}$ to $10^{7}$ events and $\beta$ or $\eps$ from $0.001$ to $0.1$. 
+
+\para{Float accuracy.} \rowstackrt{} is within a relative error of
+$\numWorstXf$ of exact integers, as are doubles until they overflow. Float \inverse{} fails once Kleene counts
+exceed its significand.

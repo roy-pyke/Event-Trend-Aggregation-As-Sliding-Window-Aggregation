@@ -1,0 +1,124 @@
+\section{Space Bounds and Vector Smooth Histograms}
+\label{sec:space}
+
+A count asked for at any time needs linear space if it must be exact, and for Kleene patterns also
+if a constant factor suffices. Its magnitude can be certified in polylogarithmic space
+(Table~\ref{tab:landscape}). For a slide fixed in
+advance, per-window counters store $k$ rows and no events, so memory, like time, favours them for
+small $k$ (Section~\ref{sec:exp-select}).
+
+\begin{table}[t]
+\caption{Space in bits for counting matches in a window of $m$ events (fixed query whose language contains a non-empty word, skip-till-any-match without negation,
+$\beta, \eps \in [m^{-1/4}, 1/3]$, $\tau = O(m)$, power bounds with a constant $\kappa$). The lower bounds of
+`factor' (finite) and `power' (infinite) hold for algorithms that, with probability at least $9/10$, are correct at all times. $^{\dagger}$\,For
+$\eps \ge (\log_2 m)^{-1/2}$; otherwise only $O(\cdot)$ and $\Omega(\log m)$.}
+\label{tab:landscape}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+guarantee & $L(\gamma)$ finite & $L(\gamma)$ infinite \\
+\midrule
+exact & $\Theta(m)$ & $\Theta(m)$ \\
+factor $1\pm\beta$ & $\Theta(\beta^{-1}\log^2 m)$ & $\Theta(m)$ \\
+power bounds ($\eps$) & $\Theta(\eps^{-1}\log m\,\log\log m)^{\dagger}$ & $\Theta(\eps^{-1}\log^2 m)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lower bounds}
+\label{sec:space-lb}
+
+\para{Model.} An algorithm can be asked at any time $t$, not only at multiples of a slide, for
+$\cnt(\mathcal{M}^{\mathrm{win}}_\tau(t))$ or an estimate, and we count its bits. Here $m$ is the largest
+number of relevant events in a window and $\log\tau = O(\log m)$. The algorithm is activated at least once per
+$\tau$ time units, so a timestamp takes $O(\log m)$ bits.
+A randomised algorithm must be correct with probability $9/10$ at each time. Constants in $O$ and $\Omega$, and
+the $m$ from which a bound holds, depend only on $\gamma$ and the theorem's constant $\kappa$. 
+
+\begin{theorem}[Lower bounds]
+\label{thm:lb-exact}\label{thm:lb-infinite}\label{thm:lb-magnitude}\label{thm:lb-finite}
+Under skip-till-any-match without negation, let $\kappa \in (0,1]$ be a constant; \emph{power bounds} are bounds $\mathit{lo} \le \cnt \le \mathit{hi}$ with
+$\mathit{lo} \ge \kappa\,\mathit{hi}^{\,1-\eps}$.
+\textup{(a)} If $L(\gamma)$ contains a non-empty word, every algorithm that outputs the exact count uses
+$\Omega(m)$ bits.
+\textup{(b)} If $L(\gamma)$ is infinite, so does every algorithm that approximates the count within a constant
+factor.
+\textup{(c)} For algorithms that, with probability at least $9/10$, are correct at all times, power bounds need
+$\Omega(\eps^{-1}\log^{2} m)$ bits if $L(\gamma)$ is infinite and $m^{-1/4} \le \eps \le 1/2$, and approximations
+within a factor $1\pm\beta$ need $\Omega(\beta^{-1}\log^{2} m)$ bits if $L(\gamma)$ is finite, contains a non-empty
+word and $m^{-1/4} \le \beta \le 1/3$.
+\textup{(d)} If $L(\gamma)$ contains a non-empty word, power bounds need $\Omega(\log m)$ bits for every
+$\eps \in (0,1)$, and $\Omega(\eps^{-1}\log m\,\log\log m)$ bits if $L(\gamma)$ is finite and
+$(\log_2 m)^{-1/2} \le \eps \le 1/2$.
+\end{theorem}
+
+\para{Reading.} In Table~\ref{tab:landscape}, part (a) is the row `exact'. It is tight up to a factor depending
+on $\gamma$ only: buffering the window and recounting on demand, or \inverse{} for invertible event matrices, takes
+$O((n^2 + \log|\Sigma_\gamma|)\,m)$ bits when $\tau = O(m)$, with $\Sigma_\gamma$ the symbols of $\gamma$.
+Part (b) is `factor' (infinite). Part (c) is `factor' (finite) and `power' (infinite), by counting ones in a
+window~\cite{dgim}. Theorem~\ref{thm:vsh}(a) and
+Corollary~\ref{cor:magnitude-float} match it, the latter with $O(\eps^{-1}\log m)$ numbers of $O(\log m)$
+bits. Part (d) is `power' (finite), by \textsc{Augmented Index}~\cite{mnsw}, matched by
+Theorem~\ref{thm:vsh}(c). This entry is new: a polynomial count has only $O(\eps^{-1}\log\log m)$
+distinguishable magnitudes.
+
+
+\subsection{Vector smooth histograms}
+\label{sec:vsh}
+
+Smooth histograms~\cite{smooth} keep the values of a few suffixes of the stream and drop one whose
+neighbours are close. This is sound if closeness survives later arrivals, which fails for match counts.
+We therefore compare state-count rows. Let $v_x$ be the row, without the empty match, of the suffix starting
+at event $x$. Then $v_a \ge v_c$ entry-wise for $a < c$, as $S_{c_e}[z_0,z_0] = 1$ for all $e$. The \emph{vector smooth
+histogram} (\vsh) keeps the rows of a list of events, its \emph{boundaries}. A window \emph{within the horizon}
+starts at most $\tau$ time units ago. If it starts between two consecutive boundaries, its row lies
+between theirs, the returned bounds. A boundary between $a$ and $c$ may go once $v_c$ is \emph{close} to
+$v_a$, by one of two relations that later events preserve:
+
+\begin{lemma}[Persistent closeness]
+\label{lem:persist}
+Let $\beta, \eps \in [0,1]$, let $v_c, v_a \ge 0$ be row vectors and $N \ge 0$ an integer matrix. Entry-wise,
+(i) $v_c \ge (1-\beta)\,v_a$ implies $v_c N \ge (1-\beta)\,v_a N$, and (ii) $v_c \ge v_a^{\,1-\eps}$ implies
+$v_c N \ge (v_a N)^{1-\eps}$.
+\end{lemma}
+
+An event $e$ maps every row $v$ to $v\M{c_e} + \ez^{\top}\T{c_e}$, which preserves both relations.
+Relation (ii) bounds the count within a \emph{power}: its logarithm within a factor $1-\eps$. Events wait in a
+\emph{pending batch} until a \emph{compaction} advances the rows, drops the boundaries beyond the horizon except the newest of them and thins the rest by closeness. A query combines the batch with the rows of the enclosing boundaries.
+
+
+
+\begin{theorem}[Vector smooth histogram]
+\label{thm:vsh}\label{thm:magnitude}\label{thm:magnitude-finite}
+For every window within the horizon, \vsh{} returns bounds $\mathit{lo} \le \cnt \le \mathit{hi}$. An event
+costs $O(n^2)$ amortised operations and entry tests, a query $O(n^2 + \log m)$, or $O(m'd + \log m)$ if its
+window consists of $m'$ pending events.
+\textup{(a)} For finite $L(\gamma)$ with a longest word of length $\ell$, $\beta \in (0,1)$ and relation (i),
+$\mathit{lo} \ge (1-\beta)\,\mathit{hi}$, with at most $4n(1 + \ell\beta^{-1}\ln m) + O(1)$ rows of $n$ integers
+of $O(\ell\log m)$ bits.
+\textup{(b)} For $\eps \in (0,1)$, every $\gamma$ and relation (ii) in exact arithmetic,
+$\mathit{lo} \ge \mathit{hi}^{\,1-\eps}$, with at most $4n(\eps^{-1}\ln m + 2) + O(1)$ rows of $n$ integers of
+$O(m)$ bits.
+\textup{(c)} For finite $L(\gamma)$ and $m \ge 2$, relation (ii) leaves at most
+$2n(\eps^{-1}\ln(\ell\log_2 m) + 2) + 2$ boundaries after a compaction (twice as many rows during one); with
+$1/\eps$ rounded up to an integer, the closeness test compares integers and the space is $O(\eps^{-1}\log m\,\log\log m)$ bits for a
+fixed query.
+\end{theorem}
+
+
+
+\begin{corollary}[Magnitude in floating point]
+\label{cor:magnitude-float}
+Let $\eta \le \eps/3$ bound the relative error of every computed row entry, reported sum and side of the
+closeness test (as numbers, not logarithms); by the argument of Theorem~\ref{thm:float}, a significand of $\log_2(nm/\eps) + O(1)$ bits
+suffices, as a boundary is stored for at most $4m+2$ events. With the bounds widened (the lower
+divided by $1+\eta$, the upper by $1-\eta$), \vsh{} with relation (ii) returns
+$\mathit{lo} \le \cnt \le \mathit{hi}$ with $\mathit{lo} \ge \kappa_\eta^{3}\,\mathit{hi}^{\,1-\eps}$,
+$\kappa_\eta = (1-\eta)/(1+\eta)$, in at most $4n(\eps^{-1}\ln m + 5) + O(1)$ rows.
+\end{corollary}
+
+Our implementation does not widen; its bounds are correct up to a factor $1 \pm \eta$ (under span semantics, per arrival), and exactly while
+entries are below $2^{53}$ (Lemma~\ref{lem:exact-small}). Theorem~\ref{thm:vsh}(b) and the corollary hold for all regular match semantics (Section~\ref{sec:semantics}) and, per arrival, for span semantics; Theorem~\ref{thm:vsh}(b) also holds for the totals over all arrivals, which a floating-point sum of $N$ terms approximates only within a relative error of $(N-1)u$.
+
+

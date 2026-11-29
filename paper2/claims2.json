@@ -1,0 +1,1742 @@
+{
+ "generated": "2026-11-27T22:26:22",
+ "mode": "results",
+ "results": "results/v2",
+ "abax_opt_keyed": "optk",
+ "guards": {
+  "SelTight": {
+   "value": true,
+   "computed": true,
+   "rule": "selWithinTwentyFive >= 90 and selRegretMax <= 100",
+   "numbers": {
+    "selWithinTwentyFive": 99.55,
+    "selRegretMax": 33.82
+   }
+  },
+  "SelReal": {
+   "value": true,
+   "computed": true,
+   "rule": "max regret on Citi Bike points <= 50%",
+   "numbers": {
+    "selCitiRegretMax": 5.14
+   }
+  },
+  "PwSmallK": {
+   "value": true,
+   "computed": true,
+   "rule": "per-window faster than RowStack-RT at k = 2 for both queries (scal, slide)",
+   "numbers": {
+    "pwOverRtK2Seq": 10.346,
+    "pwOverRtK2Kleene": 5.219
+   }
+  },
+  "Cross": {
+   "value": true,
+   "computed": true,
+   "rule": "a crossover k inside the grid for both queries (scal, slide)",
+   "numbers": {
+    "crossSeq": 60,
+    "crossKleene": 30
+   }
+  },
+  "RealFine": {
+   "value": true,
+   "computed": true,
+   "rule": "realFineSpeedMin >= 1.1",
+   "numbers": {
+    "realFineSpeed": {
+     "Cb": 744.966,
+     "Gc": 217.037,
+     "Re": 4.62,
+     "De": 32.525,
+     "Bp": 1.902
+    }
+   }
+  },
+  "KeyedNear": {
+   "value": false,
+   "computed": true,
+   "rule": "realk, filled prior settings: rate(fastest steady plan)/rate(optk) - 1 <= 25%",
+   "numbers": {
+    "realKeyedNearPct": 28.7,
+    "worst": [
+     "rees46",
+     true,
+     "window",
+     "V+C+P",
+     3600,
+     360.0
+    ],
+    "fastest": "perwindow",
+    "chosen": "recompute/xfloat"
+   }
+  },
+  "KeyedCore": {
+   "value": true,
+   "computed": true,
+   "rule": "realKeyedOptCostPct <= 25",
+   "numbers": {
+    "realKeyedOptCostPct": 0.075,
+    "at": [
+     "rees46",
+     true,
+     "window",
+     "C(V|C)*P",
+     86400,
+     1.0
+    ]
+   }
+  },
+  "Flat": {
+   "value": true,
+   "computed": true,
+   "rule": "freshCbDayCoreFlat <= 3",
+   "numbers": {
+    "freshCbDayCoreFlat": 1.949,
+    "freshCbDayOptFlat": 6.013
+   }
+  },
+  "Alerts": {
+   "value": true,
+   "computed": true,
+   "rule": "alertMissTumbling >= 10",
+   "numbers": {
+    "alertMissTumbling": 84.94
+   }
+  },
+  "RtTail": {
+   "value": false,
+   "computed": true,
+   "rule": "max latency of RowStack-RT <= max of RowStack / 10 (Citi Bike 24 h / 1 s)",
+   "numbers": {
+    "rt_max_ns": 21875,
+    "rs_max_ns": 186834,
+    "rt_p9999": 500,
+    "rs_p9999": 2458
+   }
+  },
+  "Chain": {
+   "value": true,
+   "computed": true,
+   "rule": "burstPopMaxRatioBig >= 2",
+   "numbers": {
+    "burstPopMaxRatioBig": 38.99,
+    "ratios": {
+     "3": 0.935,
+     "5": 1.062,
+     "16": 6.798,
+     "33": 19.257,
+     "65": 38.99
+    }
+   }
+  },
+  "Ooo": {
+   "value": true,
+   "computed": true,
+   "rule": "ooo at least as fast as fiba in every scenario",
+   "numbers": {
+    "disOooOverFibaMin": 2.022,
+    "disOooOverFibaMax": 7.015
+   }
+  },
+  "Mem": {
+   "value": true,
+   "computed": true,
+   "rule": "tau >= 4000: rss(exact) <= rss(SuSe |S| = 500), SuSe median gap >= 1 order, every VSH run certified",
+   "numbers": {
+    "exact_rss_MB": {
+     "4000": 3.5,
+     "16000": 3.6
+    },
+    "suse_rss_MB": {
+     "4000": 6.5,
+     "16000": 17.8
+    },
+    "suse_gap_min": 78.98278819498613,
+    "vsh_certified": true
+   }
+  },
+  "FlinkFineWin": {
+   "value": true,
+   "computed": true,
+   "rule": "flink-abax faster than flink-perwindow at the largest k both complete, or flink-perwindow fails",
+   "numbers": {
+    "k": 3600,
+    "flinkSpeedFine": 627.818,
+    "native_fail": []
+   }
+  },
+  "Cores": {
+   "value": false,
+   "computed": true,
+   "rule": "speed-up of optk at 8 threads >= 5 on both datasets",
+   "numbers": {
+    "coresSpeedEightGc": 2.755,
+    "coresSpeedEightRe": 6.564
+   }
+  },
+  "Multi": {
+   "value": false,
+   "computed": true,
+   "rule": "shared buffer >= 1.2 in rate or >= 2 in state at Q = 16",
+   "numbers": {
+    "multiSharedSpeedSixteen": 1.17,
+    "multiSharedMemSixteen": 1.772
+   }
+  },
+  "Digests": {
+   "value": true,
+   "computed": true,
+   "rule": "all valid untruncated records of one configuration have equal digests",
+   "numbers": {
+    "configurations": 471,
+    "agree": 471,
+    "disagree": []
+   }
+  }
+ },
+ "d1_macros": {
+  "realKeyedSettings": {
+   "value": "52",
+   "source": "realk.json: keyed settings (dataset, regex, tau_s, slide_s)"
+  },
+  "realKeyedFilled": {
+   "value": "51",
+   "source": "realk.json: settings without an unfilled record (regret statistics use these)"
+  },
+  "realKeyedUnfilled": {
+   "value": "1",
+   "source": "realk.json: settings with an unfilled record, left out of regret statistics"
+  },
+  "realKeyedUnfilledSetting": {
+   "value": "REES46, \\ensuremath{V^{+}C^{+}P}, $\\tau$~=~1\\,d, $s$~=~1\\,s",
+   "source": "realk.json: the settings left out (('rees46', True, 'window', 'V+C+P', 86400, 1.0) unfilled: recompute)"
+  },
+  "realKeyedOptMedian": {
+   "value": "1.002",
+   "source": "realk.json, 51 filled settings: median rate(optk)/rate(fastest steady candidate plan: pw, ps, rc, rs, rt)"
+  },
+  "realKeyedOptMin": {
+   "value": "0.777",
+   "source": "realk.json, filled settings: min of the same ratio"
+  },
+  "realKeyedOptWithinFive": {
+   "value": "45",
+   "source": "realk.json: filled settings where optk reaches >= 0.95 of the fastest plan's rate"
+  },
+  "realKeyedOptWithinTen": {
+   "value": "48",
+   "source": "realk.json: filled settings where optk reaches >= 0.90 of the fastest plan's rate"
+  },
+  "realKeyedOptWithinFivePct": {
+   "value": "88",
+   "source": "realk.json: the same as % of the filled settings (>= 0.95)"
+  },
+  "realKeyedOptWithinTenPct": {
+   "value": "94",
+   "source": "realk.json: the same as % of the filled settings (>= 0.90)"
+  },
+  "realKeyedNearPct": {
+   "value": "29",
+   "source": "realk.json, filled prior settings: max rate(fastest steady plan)/rate(optk) - 1, % (guard KeyedNear; the same with compact included)"
+  },
+  "realKeyedWorstPriorSetting": {
+   "value": "REES46, \\ensuremath{V^{+}C^{+}P}, $\\tau$~=~1\\,h, $s$~=~6\\,min",
+   "source": "realk.json: argmax of the same, ('rees46', True, 'window', 'V+C+P', 3600, 360.0)"
+  },
+  "realKeyedWorstPriorRatio": {
+   "value": "1.3",
+   "source": "realk.json: rate(perwindow)/rate(optk) there"
+  },
+  "realKeyedWorstPriorPlan": {
+   "value": "per-window (GRETA/COGRA-style)",
+   "source": "realk.json: fastest plan there = perwindow"
+  },
+  "realKeyedWorstPriorChosen": {
+   "value": "recompute",
+   "source": "realk.json: plan optk chose there = recompute/xfloat"
+  },
+  "realKeyedCompactMemGainMax": {
+   "value": "9.1",
+   "source": "realk.json, both untruncated (38 settings): max peak_bytes(rowstackrt)/peak_bytes(compact)"
+  },
+  "freshKeyedSettings": {
+   "value": "14",
+   "source": "freshk.json: settings without an unfilled record (15 settings, one with an unfilled recompute record left out)"
+  },
+  "freshKeyedOptMedian": {
+   "value": "0.998",
+   "source": "freshk.json: median rate(optk)/rate(fastest steady candidate plan)"
+  },
+  "freshKeyedOptMin": {
+   "value": "0.94",
+   "source": "freshk.json: min of the same"
+  },
+  "keysOptMedian": {
+   "value": "1.000",
+   "source": "keysk.json, 10 settings: median rate(optk)/rate(fastest steady candidate plan; compact excluded, see keysCompactOverOpt)"
+  },
+  "keysCompactOverOptMin": {
+   "value": "1.1",
+   "source": "keysk.json k = 10, K >= 1e5: min rate(compact)/rate(optk)"
+  },
+  "keysCompactOverOptMax": {
+   "value": "1.3",
+   "source": "keysk.json k = 10, K >= 1e5: max rate(compact)/rate(optk)"
+  }
+ },
+ "macros": {
+  "dataCbEvents": {
+   "value": "3.66M",
+   "source": "data/v2/citibike_2023_07.json: events = 3658659"
+  },
+  "dataCbKeys": {
+   "value": "2{,}020",
+   "source": "data/v2/citibike_2023_07.json: keys = 2020 (key: start station)"
+  },
+  "dataGcEvents": {
+   "value": "16.3M",
+   "source": "data/v2/gcluster_job.json: events = 16321760"
+  },
+  "dataGcKeys": {
+   "value": "38{,}606",
+   "source": "data/v2/gcluster_job.json: keys = 38606 (key: job)"
+  },
+  "dataReEvents": {
+   "value": "42.4M",
+   "source": "data/v2/rees46_2019_10.json: events = 42448764"
+  },
+  "dataReKeys": {
+   "value": "3.02M",
+   "source": "data/v2/rees46_2019_10.json: keys = 3022290 (key: user)"
+  },
+  "dataDeEvents": {
+   "value": "11.2M",
+   "source": "data/v2/debs2022.json: events = 11208446"
+  },
+  "dataDeKeys": {
+   "value": "4{,}840",
+   "source": "data/v2/debs2022.json: keys = 4840 (key: symbol)"
+  },
+  "dataBpEvents": {
+   "value": "475k",
+   "source": "data/v2/bpi2017.json: events = 475306"
+  },
+  "dataBpKeys": {
+   "value": "31{,}509",
+   "source": "data/v2/bpi2017.json: keys = 31509 (key: case)"
+  },
+  "dataGcEventsPerKey": {
+   "value": "423",
+   "source": "data/v2/gcluster_job.json: events / keys, rounded"
+  },
+  "dataDeEventsPerKey": {
+   "value": "2{,}316",
+   "source": "data/v2/debs2022.json: events / keys, rounded"
+  },
+  "dataReEventsPerKey": {
+   "value": "14",
+   "source": "data/v2/rees46_2019_10.json: events / keys, rounded"
+  },
+  "dataBpEventsPerKey": {
+   "value": "15",
+   "source": "data/v2/bpi2017.json: events / keys, rounded"
+  },
+  "methMeasurements": {
+   "value": "5{,}268",
+   "source": "all results/v2/*.json: records with a throughput"
+  },
+  "methSpreadMedian": {
+   "value": "0.9",
+   "source": "(max-min)/median of 2503 runs lists with >= 3 entries, %"
+  },
+  "methSpreadPNinety": {
+   "value": "2.8",
+   "source": "90th percentile of the same, %"
+  },
+  "methSpreadMax": {
+   "value": "134",
+   "source": "maximum of the same, %"
+  },
+  "methUnfilled": {
+   "value": "48",
+   "source": "all results/v2/*.json: records with unfilled true"
+  },
+  "methDigestAgree": {
+   "value": "all 471",
+   "source": "configurations (record key without engine and num) whose valid untruncated records have equal digests (rel. 1e-9 or one unit in the 9th digit; abl: xfloat and bigint only; sel: fixed-width runs only where the selector admitted them; ooo, enum excluded)"
+  },
+  "methFreshRealAgree": {
+   "value": "27",
+   "source": "max(rate)/min(rate)-1 over 58 steady fresh/real (global) and freshk/realk pairs, %; worst ('citibike', False, 'E(H|K)*E', 86400, 1.0, 'recompute')"
+  },
+  "methFreshRealAgreeMedian": {
+   "value": "1.1",
+   "source": "median of the same, %"
+  },
+  "calRuns": {
+   "value": "1{,}198",
+   "source": "len(cal_runs.json)"
+  },
+  "calRegexes": {
+   "value": "seven",
+   "source": "distinct regex in cal_runs.json (a word below ten)"
+  },
+  "calErrMedMin": {
+   "value": "5.6",
+   "source": "calib_quality.json: min median_rel_err over plan/num, %"
+  },
+  "calErrMedMax": {
+   "value": "23",
+   "source": "calib_quality.json: max median_rel_err over plan/num, %"
+  },
+  "calErrPNinetyMax": {
+   "value": "59",
+   "source": "calib_quality.json: max p90_rel_err, %"
+  },
+  "calQueryList": {
+   "value": "\\ensuremath{AB^{*}C}, \\ensuremath{A(BC)^{*}D}, \\ensuremath{ABACA}, \\ensuremath{(AB|C)^{+}D}, \\ensuremath{A(B|C|D)^{*}EF}, \\ensuremath{ABCDEFG} and \\ensuremath{A(B|CD)^{*}(E|F)G^{*}H}",
+   "source": "cal_runs.json: the distinct regexes, in run order (run2.py CAL_REGEXES)"
+  },
+  "calStreamEvents": {
+   "value": "\\ensuremath{3\\cdot 10^{6}}",
+   "source": "data/v2/cal_uniform.json: events (run2.py ensure_streams: uniform, seed 11; eval_uniform: seed 12)"
+  },
+  "calStreamTypes": {
+   "value": "$A$ to $H$",
+   "source": "data/v2/cal_uniform.json: alphabet ABCDEFGH"
+  },
+  "selQueryList": {
+   "value": "\\ensuremath{A(B|C)^{*}D}, \\ensuremath{ABCD}, \\ensuremath{AB^{+}C^{+}D}, \\ensuremath{(A|B)C(D|E)^{*}F} and \\ensuremath{A(B|C)^{*}DE(F|G)^{*}H}",
+   "source": "sel.json eval_uniform.bin: the distinct regexes, in run order (run2.py SEL_REGEXES)"
+  },
+  "calMstarKFrom": {
+   "value": "20",
+   "source": "calib_quality.json xfloat: smallest k with finite m* for A(B|C)*D, (c_rt - c_rec)/t_rec = 19.63"
+  },
+  "selGridPoints": {
+   "value": "220",
+   "source": "sel.json: grid points (stream, mode, regex, tau, slide, exact) with a valid opt record"
+  },
+  "selGridFloat": {
+   "value": "125",
+   "source": "sel.json: grid points with exact false"
+  },
+  "selGridExact": {
+   "value": "95",
+   "source": "sel.json: grid points with exact true"
+  },
+  "selMisselect": {
+   "value": "1.8",
+   "source": "sel.json: % of grid points where the plan of opt.chosen is not the plan of the fastest candidate"
+  },
+  "selMisselectFive": {
+   "value": "0.9",
+   "source": "sel.json: the same with regret > 5%, % of grid points"
+  },
+  "selRegretMedian": {
+   "value": "0.1",
+   "source": "sel.json: median of max(regret, 0), regret = ns(opt)/min ns(candidates) - 1, %"
+  },
+  "selRegretPNinety": {
+   "value": "1.1",
+   "source": "sel.json: 90th percentile of max(regret, 0), %"
+  },
+  "selRegretMax": {
+   "value": "34",
+   "source": "sel.json: max regret, %"
+  },
+  "selRegretMaxFloat": {
+   "value": "5.1",
+   "source": "sel.json: max regret, exact false, %"
+  },
+  "selWithinTen": {
+   "value": "98.6",
+   "source": "sel.json: % of grid points with regret <= 10%"
+  },
+  "selWithinTwentyFive": {
+   "value": "99.5",
+   "source": "sel.json: % of grid points with regret <= 25%"
+  },
+  "selOverheadMsMax": {
+   "value": "38.1",
+   "source": "sel.json: 1000 * max overhead_s of opt, ms"
+  },
+  "selCitiRegretMax": {
+   "value": "5.2",
+   "source": "sel.json: max regret over the 30 citibike_2023_07.bin points, %"
+  },
+  "selWorstSetting": {
+   "value": "\\ensuremath{AB^{+}C^{+}D}, $\\tau$~=~1{,}000, $s$~=~100, window semantics, exact answers",
+   "source": "sel.json: argmax regret (eval_uniform.bin, window, AB+C+D, tau 1000, slide 100, exact True)"
+  },
+  "selWorstChosen": {
+   "value": "\\inverse",
+   "source": "sel.json: opt.chosen at the worst point = inverse/bigint"
+  },
+  "selWorstBest": {
+   "value": "per-window",
+   "source": "sel.json: fastest candidate at the worst point = perwindow/bigint"
+  },
+  "selNewWithinTen": {
+   "value": "61",
+   "source": "sel.json: % of grid points within 10% for the selector restricted to NEW (argmin of opt.predictions)"
+  },
+  "selNewRegretMax": {
+   "value": "19",
+   "source": "sel.json: largest finite regret + 1 of the same restricted selector, factor (0 points infinite)"
+  },
+  "selOldWithinTen": {
+   "value": "41",
+   "source": "sel.json: % of grid points within 10% for the selector restricted to PRIOR without perevent (argmin of opt.predictions)"
+  },
+  "selOldRegretMedian": {
+   "value": "223",
+   "source": "sel.json: median regret of the prior-plans-only selector, %"
+  },
+  "selOldRegretMax": {
+   "value": "2{,}956",
+   "source": "sel.json: largest finite regret + 1 of the same restricted selector, factor (0 points infinite)"
+  },
+  "selChosenPriorShare": {
+   "value": "38",
+   "source": "sel.json: % of grid points where opt.chosen is a plan of prior work"
+  },
+  "selChosenCoreShare": {
+   "value": "62",
+   "source": "sel.json: % of grid points where opt.chosen is a new plan"
+  },
+  "selChosenRtShare": {
+   "value": "0",
+   "source": "sel.json: % of grid points where opt.chosen is rowstackrt"
+  },
+  "selFixedBestName": {
+   "value": "\\rowstack",
+   "source": "sel.json, uniform float grid (95 points): fixed policy with the smallest max regret"
+  },
+  "selFixedBestRegretMax": {
+   "value": "8.6",
+   "source": "sel.json: its max regret + 1, factor"
+  },
+  "selFixedRtRegretMedian": {
+   "value": "50",
+   "source": "sel.json: median regret of 'always RowStack-RT', %"
+  },
+  "selFixedRtRegretMax": {
+   "value": "13",
+   "source": "sel.json: max regret + 1 of 'always RowStack-RT', factor"
+  },
+  "selFixedPwRegretMax": {
+   "value": "2{,}884",
+   "source": "sel.json: max regret + 1 of 'always per-window' over the 75 window settings, factor; no run at the 20 span settings, where it does not apply (the text says so)"
+  },
+  "selFloatInvGapMax": {
+   "value": "5.0",
+   "source": "sel.json, 19 float-answer points with a steady exact u128 Inverse run (finite languages): max ns(opt, float)/ns(inverse/u128); float answers exclude Inverse"
+  },
+  "selSamePlanDiffMedian": {
+   "value": "0.5",
+   "source": "sel.json, the 216 points where opt.chosen is the fastest candidate: median |ns(opt)/ns(that plan's run) - 1|, %"
+  },
+  "selSamePlanDiffMax": {
+   "value": "13.3",
+   "source": "sel.json, the same points: max |ns(opt)/ns(that plan's run) - 1|, %"
+  },
+  "selOptFasterPct": {
+   "value": "47",
+   "source": "sel.json: % of grid points where ns(opt) < min ns(candidates), counted as regret 0"
+  },
+  "selFixedWindowSettings": {
+   "value": "75",
+   "source": "sel.json, uniform float grid: window settings, the only ones of the per-window row of tab:sel-fixed"
+  },
+  "selFixedSpanSettings": {
+   "value": "20",
+   "source": "sel.json, uniform float grid: span settings, where per-window counters do not apply"
+  },
+  "scalRtMinSeq": {
+   "value": "12.8M",
+   "source": "scal.json part size ABCD: min rate of rowstackrt over tau"
+  },
+  "scalRtMaxSeq": {
+   "value": "13.6M",
+   "source": "scal.json part size ABCD: max rate of rowstackrt over tau"
+  },
+  "scalRtMinKleene": {
+   "value": "19.5M",
+   "source": "scal.json part size A(B|C)*D: min rate of rowstackrt over tau"
+  },
+  "scalRtMaxKleene": {
+   "value": "22.0M",
+   "source": "scal.json part size A(B|C)*D: max rate of rowstackrt over tau"
+  },
+  "scalPsSlowSeq": {
+   "value": "788",
+   "source": "scal.json part size ABCD: rate(rowstackrt)/rate(perstart) at tau 100000"
+  },
+  "scalPsSlowKleene": {
+   "value": "739",
+   "source": "scal.json part size A(B|C)*D: rate(rowstackrt)/rate(perstart) at tau 100000"
+  },
+  "scalPsTauSeq": {
+   "value": "\\ensuremath{10^{5}}",
+   "source": "scal.json part size ABCD: largest tau with a steady perstart record"
+  },
+  "scalPsTauKleene": {
+   "value": "\\ensuremath{10^{5}}",
+   "source": "scal.json part size A(B|C)*D: largest tau with a steady perstart record"
+  },
+  "scalInvBigMaxKleene": {
+   "value": "25.0M",
+   "source": "scal.json part size A(B|C)*D: max rate of inverse/bigint"
+  },
+  "scalInvBigMinKleene": {
+   "value": "215k",
+   "source": "scal.json part size A(B|C)*D: min rate of inverse/bigint"
+  },
+  "scalGenericMemSeq": {
+   "value": "395",
+   "source": "scal.json part size ABCD tau 1e6: peak_bytes of generic / 2^20 (truncated False)"
+  },
+  "scalRtMemSeq": {
+   "value": "5.0",
+   "source": "scal.json part size ABCD tau 1e6: peak_bytes of rowstackrt / 2^20 (truncated False)"
+  },
+  "scalSlideCrossSeq": {
+   "value": "60",
+   "source": "scal.json part slide ABCD: smallest k from which rowstackrt >= perwindow at every grid k"
+  },
+  "scalSlideCrossKleene": {
+   "value": "30",
+   "source": "scal.json part slide A(B|C)*D: smallest k from which rowstackrt >= perwindow at every grid k"
+  },
+  "scalSlideCrossInvSeq": {
+   "value": "5",
+   "source": "scal.json part slide ABCD: the same for inverse/u128 against perwindow"
+  },
+  "scalSlidePwOverRtKTwoSeq": {
+   "value": "10",
+   "source": "scal.json part slide ABCD: rate(perwindow)/rate(rowstackrt) at k = 2"
+  },
+  "scalSlidePwOverRtKTwoKleene": {
+   "value": "5.2",
+   "source": "scal.json part slide A(B|C)*D: rate(perwindow)/rate(rowstackrt) at k = 2"
+  },
+  "scalSlideRtOverPwKMaxSeq": {
+   "value": "1{,}591",
+   "source": "scal.json part slide ABCD: rate(rowstackrt)/rate(perwindow) at k = 100000"
+  },
+  "scalSlideRtOverPwKMaxKleene": {
+   "value": "2{,}225",
+   "source": "scal.json part slide A(B|C)*D: rate(rowstackrt)/rate(perwindow) at k = 100000"
+  },
+  "scalSlideOptRegretMax": {
+   "value": "7.0",
+   "source": "scal.json part slide, exact 0: max of rate(fastest steady plan)/rate(opt) - 1, %"
+  },
+  "ablTotalSpeedMin": {
+   "value": "2.1",
+   "source": "abl.json xfloat, over the three workloads: min rate(rowstackrt)/rate(fastest ibm_*)"
+  },
+  "ablTotalSpeedMax": {
+   "value": "3.3",
+   "source": "abl.json xfloat, over the three workloads: max of the same"
+  },
+  "ablTotalMemMin": {
+   "value": "22",
+   "source": "abl.json xfloat, over the three workloads: min peak_bytes(fastest ibm_*)/peak_bytes(rowstackrt)"
+  },
+  "ablTotalMemMax": {
+   "value": "48",
+   "source": "abl.json xfloat, over the three workloads: max of the same"
+  },
+  "ablTotalRssMin": {
+   "value": "4.6",
+   "source": "abl.json xfloat, over the three workloads: min (rss_peak-rss_stream)(fastest ibm_*)/(...)(rowstackrt)"
+  },
+  "ablTotalRssMax": {
+   "value": "19",
+   "source": "abl.json xfloat, over the three workloads: max of the same"
+  },
+  "ablStepRow": {
+   "value": "1.6",
+   "source": "abl.json uniform-n8: rate(generic)/rate(ibm_tsl)"
+  },
+  "ablStepElem": {
+   "value": "3.1",
+   "source": "abl.json uniform-n8: rate(tselem)/rate(generic)"
+  },
+  "ablStepRowFront": {
+   "value": "1.1",
+   "source": "abl.json uniform-n8: rate(rowfront)/rate(tselem)"
+  },
+  "ablChunkMemMin": {
+   "value": "7.8",
+   "source": "abl.json xfloat, over the three workloads: min peak_bytes(rowfront)/peak_bytes(rowstack)"
+  },
+  "ablChunkMemMax": {
+   "value": "16",
+   "source": "abl.json xfloat, over the three workloads: max of the same"
+  },
+  "ablRtCostPctMin": {
+   "value": "16",
+   "source": "abl.json xfloat, over the three workloads: min 100(1 - rate(rowstackrt)/rate(rowstack)), clipped at 0"
+  },
+  "ablRtCostPctMax": {
+   "value": "36",
+   "source": "abl.json xfloat, over the three workloads: max of the same"
+  },
+  "ablNumDoubleOverXf": {
+   "value": "2.1",
+   "source": "abl.json uniform-n8: rate(rowstack, double)/rate(rowstack, xfloat)"
+  },
+  "ablNumWordOverXf": {
+   "value": "2.0",
+   "source": "abl.json uniform-n8: rate(rowstack, u64)/rate(rowstack, xfloat)"
+  },
+  "ablNumBigOverXf": {
+   "value": "0.0027",
+   "source": "abl.json uniform-n8: rate(rowstack, bigint)/rate(rowstack, xfloat)"
+  },
+  "realSettings": {
+   "value": "86",
+   "source": "real.json (keyed false: 34) + realk.json (52): distinct (dataset, keyed, mode, regex, tau_s, slide_s)"
+  },
+  "realKMax": {
+   "value": "86{,}400",
+   "source": "real.json (global) + realk.json: max k"
+  },
+  "realFineSpeedCb": {
+   "value": "745",
+   "source": "real.json citibike E(H|K)*E tau 86400 s 1.0 (large, largest k): rate(opt)/rate(perstart, fastest prior); settings with an unfilled prior run skipped"
+  },
+  "realFineSpeedGc": {
+   "value": "217",
+   "source": "realk.json gcluster SC+(F|E) tau 21600 s 1.0 (large, largest k): rate(optk)/rate(perstart, fastest prior); settings with an unfilled prior run skipped"
+  },
+  "realFineSpeedRe": {
+   "value": "4.6",
+   "source": "realk.json rees46 V+C+P tau 3600 s 1.0 (large, largest k): rate(optk)/rate(perstart, fastest prior); settings with an unfilled prior run skipped"
+  },
+  "realFineSpeedDe": {
+   "value": "33",
+   "source": "realk.json debs2022 D+U+ tau 3600 s 1.0 (large, largest k): rate(optk)/rate(perstart, fastest prior); settings with an unfilled prior run skipped"
+  },
+  "realFineSpeedBp": {
+   "value": "1.9",
+   "source": "realk.json bpi2017 F(GF)+ tau 2592000 s 60.0 (large, largest k): rate(optk)/rate(perstart, fastest prior); settings with an unfilled prior run skipped"
+  },
+  "realFineSpeedMin": {
+   "value": "1.9",
+   "source": "min of realFineSpeed<D> over the five datasets"
+  },
+  "realFineSpeedMax": {
+   "value": "745",
+   "source": "max of realFineSpeed<D>"
+  },
+  "realFineCoreSpeedMin": {
+   "value": "1.9",
+   "source": "the same with rowstackrt in place of Abax-Opt: min"
+  },
+  "realFineCoreSpeedMax": {
+   "value": "633",
+   "source": "the same with rowstackrt in place of Abax-Opt: max"
+  },
+  "realPriorPwOverCoreMin": {
+   "value": "0.45",
+   "source": "real.json/realk.json main queries, prior settings: min rate(perwindow)/rate(rowstackrt)"
+  },
+  "realPriorPwOverCoreMax": {
+   "value": "7.1",
+   "source": "the same: max"
+  },
+  "realGlobalOptRegretMax": {
+   "value": "1.3",
+   "source": "real.json keyed false, window: max rate(fastest steady plan)/rate(opt) - 1, %; at ('citibike', False, 'window', '(E|B|F)+CEHF', 86400, 1.0)"
+  },
+  "realKeyedPwOverOptPriorMax": {
+   "value": "1.3",
+   "source": "realk.json, prior settings (all keyed queries): max rate(perwindow)/rate(optk)"
+  },
+  "realKeyedOptCostPct": {
+   "value": "0.1",
+   "source": "realk.json, large settings: max 100(1 - rate(optk)/rate(rowstackrt)), clipped at 0; at ('rees46', True, 'window', 'C(V|C)*P', 86400, 1.0)"
+  },
+  "realKeyedOptMemGainMax": {
+   "value": "9.1",
+   "source": "realk.json, both untruncated (40 settings): max peak_bytes(rowstackrt)/peak_bytes(optk)"
+  },
+  "realKeyedMstar": {
+   "value": "2",
+   "source": "realk.json, large settings: hi of the compact records (promotion threshold of the per-key rule)"
+  },
+  "realPwNoMem": {
+   "value": "10",
+   "source": "realk.json: keyed perwindow records with applicable false (memory guard)"
+  },
+  "realOptThrMin": {
+   "value": "18.1k",
+   "source": "real.json/realk.json main queries, large settings: min rate of Abax-Opt (opt or optk)"
+  },
+  "realOptThrMax": {
+   "value": "116M",
+   "source": "the same: max"
+  },
+  "realResultsPerEventMax": {
+   "value": "3{,}995",
+   "source": "real.json (global) + realk.json rowstackrt: max windows/processed"
+  },
+  "realResultsPerSecMax": {
+   "value": "235M",
+   "source": "real.json (global) + realk.json rowstackrt: max windows/seconds"
+  },
+  "realSpanSpeedPsHour": {
+   "value": "27",
+   "source": "real.json citibike span E(H|K)*E tau 3600: rate(opt)/rate(perstart)"
+  },
+  "realSpanSpeedPsDay": {
+   "value": "387",
+   "source": "real.json citibike span E(H|K)*E tau 86400: rate(opt)/rate(perstart)"
+  },
+  "realKeyedSettings": {
+   "value": "52",
+   "source": "realk.json: keyed settings (dataset, regex, tau_s, slide_s)"
+  },
+  "realKeyedFilled": {
+   "value": "51",
+   "source": "realk.json: settings without an unfilled record (regret statistics use these)"
+  },
+  "realKeyedUnfilled": {
+   "value": "1",
+   "source": "realk.json: settings with an unfilled record, left out of regret statistics"
+  },
+  "realKeyedUnfilledSetting": {
+   "value": "REES46, \\ensuremath{V^{+}C^{+}P}, $\\tau$~=~1\\,d, $s$~=~1\\,s",
+   "source": "realk.json: the settings left out (('rees46', True, 'window', 'V+C+P', 86400, 1.0) unfilled: recompute)"
+  },
+  "realKeyedOptMedian": {
+   "value": "1.002",
+   "source": "realk.json, 51 filled settings: median rate(optk)/rate(fastest steady candidate plan: pw, ps, rc, rs, rt)"
+  },
+  "realKeyedOptMin": {
+   "value": "0.777",
+   "source": "realk.json, filled settings: min of the same ratio"
+  },
+  "realKeyedOptWithinFive": {
+   "value": "45",
+   "source": "realk.json: filled settings where optk reaches >= 0.95 of the fastest plan's rate"
+  },
+  "realKeyedOptWithinTen": {
+   "value": "48",
+   "source": "realk.json: filled settings where optk reaches >= 0.90 of the fastest plan's rate"
+  },
+  "realKeyedOptWithinFivePct": {
+   "value": "88",
+   "source": "realk.json: the same as % of the filled settings (>= 0.95)"
+  },
+  "realKeyedOptWithinTenPct": {
+   "value": "94",
+   "source": "realk.json: the same as % of the filled settings (>= 0.90)"
+  },
+  "realKeyedNearPct": {
+   "value": "29",
+   "source": "realk.json, filled prior settings: max rate(fastest steady plan)/rate(optk) - 1, % (guard KeyedNear; the same with compact included)"
+  },
+  "realKeyedWorstPriorSetting": {
+   "value": "REES46, \\ensuremath{V^{+}C^{+}P}, $\\tau$~=~1\\,h, $s$~=~6\\,min",
+   "source": "realk.json: argmax of the same, ('rees46', True, 'window', 'V+C+P', 3600, 360.0)"
+  },
+  "realKeyedWorstPriorRatio": {
+   "value": "1.3",
+   "source": "realk.json: rate(perwindow)/rate(optk) there"
+  },
+  "realKeyedWorstPriorPlan": {
+   "value": "per-window (GRETA/COGRA-style)",
+   "source": "realk.json: fastest plan there = perwindow"
+  },
+  "realKeyedWorstPriorChosen": {
+   "value": "recompute",
+   "source": "realk.json: plan optk chose there = recompute/xfloat"
+  },
+  "realKeyedCompactMemGainMax": {
+   "value": "9.1",
+   "source": "realk.json, both untruncated (38 settings): max peak_bytes(rowstackrt)/peak_bytes(compact)"
+  },
+  "realKeyedOptOverCompactMemMax": {
+   "value": "3.2",
+   "source": "realk.json + keysk.json, both untruncated (50 settings): max peak_bytes(optk)/peak_bytes(compact), i.e. against the selected plan"
+  },
+  "realKeyedSelOverheadMax": {
+   "value": "1.3",
+   "source": "realk/freshk/keysk/cores.json: max overhead_s of optk (per-key statistics, state probe, selection), s; real streams only: 0.29"
+  },
+  "oosSettings": {
+   "value": "51",
+   "source": "oosk.json + realk.json: filled realk settings with all three variants"
+  },
+  "oosRerunSame": {
+   "value": "50",
+   "source": "oosk.json variant full: settings where optk's choice equals the choice of its realk record"
+  },
+  "oosHalfSame": {
+   "value": "50",
+   "source": "oosk.json variant first_half: settings where optk's choice equals the choice of its realk record"
+  },
+  "oosMidSame": {
+   "value": "49",
+   "source": "oosk.json variant middle: settings where optk's choice equals the choice of its realk record"
+  },
+  "oosRerunWithinFive": {
+   "value": "44",
+   "source": "oosk.json variant full: settings where the chosen plan's measured rate (realk) is >= 0.95 of the fastest candidate's"
+  },
+  "oosHalfWithinFive": {
+   "value": "44",
+   "source": "oosk.json variant first_half: settings where the chosen plan's measured rate (realk) is >= 0.95 of the fastest candidate's"
+  },
+  "oosMidWithinFive": {
+   "value": "46",
+   "source": "oosk.json variant middle: settings where the chosen plan's measured rate (realk) is >= 0.95 of the fastest candidate's"
+  },
+  "oosMedianMin": {
+   "value": "1.00",
+   "source": "oosk.json: smallest over the three variants of the median rate(chosen plan)/rate(fastest candidate), realk rates; full 1.0000, first_half 1.0000, middle 1.0000"
+  },
+  "oosMin": {
+   "value": "0.77",
+   "source": "oosk.json: smallest over the variants of the min of the same ratio; full 0.768, first_half 0.768, middle 0.768"
+  },
+  "oosLossTieMaxPct": {
+   "value": "1.9",
+   "source": "oosk.json: changed choices that lower the rate (3): max predicted-cost gap between the old and the new plan, %; 1.12, 0.10, 1.82"
+  },
+  "oosBpiSettings": {
+   "value": "12",
+   "source": "realk.json: filled BPI 2017 settings (the default prefix reads the whole stream there)"
+  },
+  "oosBpiHalfSame": {
+   "value": "11",
+   "source": "oosk.json variant first_half: BPI 2017 settings with an unchanged choice"
+  },
+  "realKeyedPrefixShareMin": {
+   "value": "2.4",
+   "source": "realk.json optk records, filled, BPI 2017 excluded: min share of the stream read for the statistics, %"
+  },
+  "realKeyedPrefixShareMax": {
+   "value": "18",
+   "source": "the same: max, %"
+  },
+  "freshCbInterArrival": {
+   "value": "5.3",
+   "source": "data/v2/citibike_2023_07.json: span/1000 / (E+H+K), s"
+  },
+  "freshCbDayPwCoarse": {
+   "value": "336M",
+   "source": "fresh.json citibike 24 h: rate(perwindow) at s = 43200"
+  },
+  "freshCbDayPwSec": {
+   "value": "22.7k",
+   "source": "fresh.json citibike 24 h: rate(perwindow) at s = 1"
+  },
+  "freshCbDayPwDrop": {
+   "value": "14{,}773",
+   "source": "fresh.json citibike 24 h: rate(perwindow, 43200)/rate(perwindow, 1)"
+  },
+  "freshCbDayCoreCoarse": {
+   "value": "91.3M",
+   "source": "fresh.json citibike 24 h: rate(rowstackrt) at s = 43200"
+  },
+  "freshCbDayCoreSec": {
+   "value": "46.9M",
+   "source": "fresh.json citibike 24 h: rate(rowstackrt) at s = 1"
+  },
+  "freshCbDayCoreFlat": {
+   "value": "1.9",
+   "source": "fresh.json citibike 24 h: max/min rate of rowstackrt over slides in [1, 43200]"
+  },
+  "freshCbDayOptFlat": {
+   "value": "6.0",
+   "source": "fresh.json citibike 24 h: max/min rate of opt over slides in [1, 43200]"
+  },
+  "freshCbDayFineSpeed": {
+   "value": "717",
+   "source": "fresh.json citibike 24 h, s = 1: rate(opt)/rate(perstart, fastest prior)"
+  },
+  "freshCbDayCross": {
+   "value": "1\\,h",
+   "source": "fresh.json citibike 24 h: largest slide at which rowstackrt >= perwindow"
+  },
+  "freshKneePw": {
+   "value": "1\\,h",
+   "source": "fresh.json citibike 24 h: smallest slide where perwindow is steady with >= 1/10 of its rate at the coarsest slide"
+  },
+  "freshKneeCore": {
+   "value": "100\\,ms",
+   "source": "fresh.json citibike 24 h: the same for rowstackrt"
+  },
+  "freshKneeRatioMin": {
+   "value": "10",
+   "source": "fresh.json + freshk.json, five ladders: min knee(perwindow)/knee(rowstackrt); [('citibike', 3600, 600.0), ('citibike', 86400, 36000.0), ('gcluster', 3600, 600.0), ('rees46', 3600, 60.0), ('debs2022', 300, 10.0)]"
+  },
+  "freshKneeRatioMax": {
+   "value": "36{,}000",
+   "source": "the same: max"
+  },
+  "freshKeyedSettings": {
+   "value": "14",
+   "source": "freshk.json: settings without an unfilled record (15 settings, one with an unfilled recompute record left out)"
+  },
+  "freshKeyedOptMedian": {
+   "value": "0.998",
+   "source": "freshk.json: median rate(optk)/rate(fastest steady candidate plan)"
+  },
+  "freshKeyedOptMin": {
+   "value": "0.94",
+   "source": "freshk.json: min of the same"
+  },
+  "alertEpisodesHi": {
+   "value": "1{,}494",
+   "source": "alerts.json: episodes at quantile 0.999"
+  },
+  "alertEpisodesLo": {
+   "value": "13{,}994",
+   "source": "alerts.json: episodes at quantile 0.99"
+  },
+  "alertMissTen": {
+   "value": "47",
+   "source": "alerts.json: miss rate at 0.999, slide 10 s, %"
+  },
+  "alertMissMin": {
+   "value": "72",
+   "source": "alerts.json: miss rate at 0.999, slide 60 s, %"
+  },
+  "alertMissTumbling": {
+   "value": "85",
+   "source": "alerts.json: miss rate at 0.999, slide 300 s (tumbling), %"
+  },
+  "alertMissTumblingLo": {
+   "value": "88",
+   "source": "alerts.json: miss rate at 0.99, slide 300 s, %"
+  },
+  "alertDelayMin": {
+   "value": "25.3",
+   "source": "alerts.json: delay_mean_ms/1000 at 0.999, slide 60 s"
+  },
+  "alertDelayTumbling": {
+   "value": "77",
+   "source": "alerts.json: delay_mean_ms/1000 at 0.999, slide 300 s"
+  },
+  "alertDelayPNinetyTumbling": {
+   "value": "161",
+   "source": "alerts.json: delay_p90_ms/1000 at 0.999, slide 300 s"
+  },
+  "alertPrecTen": {
+   "value": "85",
+   "source": "alerts.json: precision@10 mean at slide 10 s, %"
+  },
+  "alertPrecMin": {
+   "value": "71",
+   "source": "alerts.json: precision@10 mean at slide 60 s, %"
+  },
+  "alertPrecTumbling": {
+   "value": "53",
+   "source": "alerts.json: precision@10 mean at slide 300 s, %"
+  },
+  "alertFineSpeed": {
+   "value": "6.2",
+   "source": "freshk.json debs2022 D+U+ tau 300 s = 1: rate(optk)/rate(perwindow)"
+  },
+  "alertFineThr": {
+   "value": "7.8M",
+   "source": "freshk.json debs2022 D+U+ tau 300 s = 1: rate(optk)"
+  },
+  "tailRtPFour": {
+   "value": "500\\,ns",
+   "source": "lat.json citibike-24h-1s: rowstackrt p99.99"
+  },
+  "tailRtMax": {
+   "value": "21.9\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: rowstackrt max"
+  },
+  "tailRsPFour": {
+   "value": "2.5\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: rowstack p99.99"
+  },
+  "tailRsMax": {
+   "value": "187\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: rowstack max"
+  },
+  "tailPwPFour": {
+   "value": "344\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: perwindow p99.99"
+  },
+  "tailPwMax": {
+   "value": "395\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: perwindow max"
+  },
+  "tailInvPFour": {
+   "value": "6.2\\,\\textmu{}s",
+   "source": "lat.json citibike-24h-1s: inverse/bigint p99.99"
+  },
+  "tailRsOverRtMax": {
+   "value": "8.5",
+   "source": "lat.json citibike-24h-1s: max(rowstack)/max(rowstackrt)"
+  },
+  "tailCbEventsDay": {
+   "value": "118k",
+   "source": "data/v2/citibike_2023_07.json: events / span in days = 118027"
+  },
+  "tailCpuPwDay": {
+   "value": "5.5\\,s",
+   "source": "lat.json citibike-24h-1s: mean time per event of perwindow (46564.9 ns; run truncated: processed prefix) x events per day"
+  },
+  "tailCpuRtDay": {
+   "value": "2.9\\,ms",
+   "source": "lat.json citibike-24h-1s: mean time per event of rowstackrt (24.4 ns) x events per day"
+  },
+  "tailTick": {
+   "value": "42\\,ns",
+   "source": "steady_clock resolution of the M4 Pro, 1e9/24e6 = 41.67 ns; all 100 reported latency percentiles are multiples of it (stored as integer ns)"
+  },
+  "burstStatesBig": {
+   "value": "65",
+   "source": "burst.json oplat: largest states"
+  },
+  "burstStatesSmall": {
+   "value": "3",
+   "source": "burst.json: smallest states"
+  },
+  "burstSegMax": {
+   "value": "14",
+   "source": "burst.json: max max_segments of rowstackrt"
+  },
+  "burstSegSmall": {
+   "value": "12",
+   "source": "burst.json: max_segments of rowstackrt and rowstackrt_v1 (both modes) at states 3; by states {3: 12, 5: 13, 16: 14, 33: 14, 65: 14}"
+  },
+  "burstSegMaxFrom": {
+   "value": "16",
+   "source": "burst.json: smallest states from which max_segments is 14 at every larger states"
+  },
+  "burstShortFrom": {
+   "value": "33",
+   "source": "burst.json: smallest states whose runs are shorter ({3: 8000000, 5: 8000000, 16: 8000000, 33: 3000000, 65: 3000000})"
+  },
+  "burstShortEvents": {
+   "value": "\\ensuremath{3.0\\cdot 10^{6}}",
+   "source": "burst.json: events of those runs"
+  },
+  "burstRelPctSmall": {
+   "value": "25",
+   "source": "burst.json states 3: 100 relevant/events (2001450/8000000)"
+  },
+  "burstLamLow": {
+   "value": "0.5",
+   "source": "data/v2/mmpp.json: lam_low, events per time unit between bursts"
+  },
+  "burstLamHigh": {
+   "value": "50",
+   "source": "data/v2/mmpp.json: lam_high, events per time unit in a burst"
+  },
+  "burstMeanLow": {
+   "value": "10{,}000",
+   "source": "data/v2/mmpp.json: mean_low, mean length of a quiet period (time units; exponential)"
+  },
+  "burstMeanHigh": {
+   "value": "1{,}000",
+   "source": "data/v2/mmpp.json: mean_high, mean length of a burst (time units; exponential)"
+  },
+  "burstEventsHigh": {
+   "value": "50{,}000",
+   "source": "data/v2/mmpp.json: lam_high * mean_high, expected events per burst"
+  },
+  "burstPopMaxChainBig": {
+   "value": "42.4\\,\\textmu{}s",
+   "source": "burst.json oplat states 65: pop max of rowstackrt (row chain): per pop the smallest of five runs, maximum over pops (popmax)"
+  },
+  "burstPopMaxChainBigWorst": {
+   "value": "1.1\\,ms",
+   "source": "burst.json oplat states 65: largest per-run pop maximum of rowstackrt (row chain), single runs"
+  },
+  "burstPopMaxMatBig": {
+   "value": "1.7\\,ms",
+   "source": "burst.json oplat states 65: pop max of rowstackrt_v1 (matrix tail), as popmax"
+  },
+  "burstPopMaxRatioBig": {
+   "value": "39",
+   "source": "burst.json oplat: pop max (matrix tail)/(row chain) at the largest states"
+  },
+  "burstPopMaxRatioFrom": {
+   "value": "16",
+   "source": "burst.json oplat: smallest states from which that ratio >= 2; ratios {3: 0.93, 5: 1.06, 16: 6.8, 33: 19.26, 65: 38.99}"
+  },
+  "burstPopPNineNineRatioBig": {
+   "value": "2.3",
+   "source": "burst.json oplat largest states: pop p99 (row chain)/(matrix tail)"
+  },
+  "burstChainThrCostPctMax": {
+   "value": "18",
+   "source": "burst.json window: max 100(1 - rate(rowstackrt)/rate(rowstackrt_v1)) over regexes"
+  },
+  "burstMatmulsOld": {
+   "value": "567",
+   "source": "burst.json oplat states 65: matmuls of rowstackrt_v1"
+  },
+  "burstSegAtMax": {
+   "value": "1{,}400",
+   "source": "burst_seg.json: time units after the first event at which the largest number of segments is reached, rounded ([1420, 1417, 1437, 1416, 1416]; tau = 10^4)"
+  },
+  "burstSegLate": {
+   "value": "7",
+   "source": "burst_seg.json: max segments from t0 + 2 tau on, by states {3: 7, 5: 7, 16: 7, 33: 6, 65: 6}"
+  },
+  "burstSegLateBig": {
+   "value": "6",
+   "source": "burst_seg.json: the same from states 33 on"
+  },
+  "burstSegLateBigFrom": {
+   "value": "33",
+   "source": "burst_seg.json: smallest states from which the max segments from t0 + 2 tau on are below burstSegLate"
+  },
+  "burstWinMinSmall": {
+   "value": "1{,}143",
+   "source": "burst_seg.json states 3: fewest relevant window events from t0 + tau on"
+  },
+  "burstWinMaxSmall": {
+   "value": "93{,}928",
+   "source": "burst_seg.json states 3: most relevant window events from t0 + tau on"
+  },
+  "burstSegThmSmall": {
+   "value": "9",
+   "source": "burst_seg.json: Theorem bound on h from the window counts from t0 + tau on (the oldest segment at t >= t0 + 2 tau was frozen after t0 + tau), by states {3: 9, 5: 9, 16: 9, 33: 8, 65: 8}"
+  },
+  "burstSegThmBig": {
+   "value": "8",
+   "source": "burst_seg.json: the same at states 33 (and all larger: {3: 9, 5: 9, 16: 9, 33: 8, 65: 8})"
+  },
+  "burstPopLateMaxChainBig": {
+   "value": "31.5\\,\\textmu{}s",
+   "source": "burst.json oplat states 65: pop_late max (pops at boundaries from 2 tau after the first event on) of rowstackrt (row chain), as popmax"
+  },
+  "burstPopLateMaxMatBig": {
+   "value": "722\\,\\textmu{}s",
+   "source": "burst.json oplat states 65: pop_late max of rowstackrt_v1 (matrix tail), as popmax"
+  },
+  "burstPopLateRatioBig": {
+   "value": "23",
+   "source": "burst.json oplat states 65: pop_late max (matrix tail)/(row chain); late ratios by states {3: 0.93, 5: 1.06, 16: 5.19, 33: 14.33, 65: 22.92}"
+  },
+  "burstPopFirstFrom": {
+   "value": "33",
+   "source": "burst.json oplat op_min: smallest states from which the slowest pop is the first pop (argmax 0) with both tails"
+  },
+  "keysMax": {
+   "value": "\\ensuremath{10^{7}}",
+   "source": "keysk.json: max K"
+  },
+  "keysThrMin": {
+   "value": "227k",
+   "source": "keysk.json k = 1000: min rate of optk over K"
+  },
+  "keysThrMax": {
+   "value": "10.6M",
+   "source": "keysk.json k = 1000: max rate of optk over K"
+  },
+  "keysBytesPerKeySparse": {
+   "value": "105",
+   "source": "keysk.json K = 1e7, k = 10: peak_bytes/K of optk, K = keys of the key space (not r['keys'], which counts key states created, re-creations after expiry included; truncated False, chose recompute/xfloat)"
+  },
+  "keysPwNoMemFrom": {
+   "value": "\\ensuremath{10^{6}}",
+   "source": "keysk.json k = 1000: smallest K with perwindow applicable false (memory guard)"
+  },
+  "keysRtOverOptMem": {
+   "value": "1.7",
+   "source": "keysk.json K = 1e7, k = 1000: peak_bytes(rowstackrt)/peak_bytes(optk), rounded down; truncated True/True: say 'at least'"
+  },
+  "keysOptOverPwThrDense": {
+   "value": "29",
+   "source": "keysk.json K = 1e3, k = 1000: rate(optk)/rate(perwindow)"
+  },
+  "keysOptOverBestSparse": {
+   "value": "1.0",
+   "source": "keysk.json K = 1e7, k = 1000: rate(optk)/rate(rowstack, fastest valid other plan)"
+  },
+  "keysPwOverOptThrDenseKTen": {
+   "value": "1.02",
+   "source": "keysk.json k = 10: max over K in {1e3, 1e4} of rate(perwindow)/rate(optk)"
+  },
+  "keysOptOverPwThrSparseKTen": {
+   "value": "0.90",
+   "source": "keysk.json K = 1e7, k = 10: rate(optk)/rate(perwindow)"
+  },
+  "keysPromotionsDense": {
+   "value": "1{,}000",
+   "source": "keysk.json K = 1e3, k = 1000: promotions of compact (per-key rule)"
+  },
+  "keysOptMedian": {
+   "value": "1.000",
+   "source": "keysk.json, 10 settings: median rate(optk)/rate(fastest steady candidate plan; compact excluded, see keysCompactOverOpt)"
+  },
+  "keysCompactOverOptMin": {
+   "value": "1.1",
+   "source": "keysk.json k = 10, K >= 1e5: min rate(compact)/rate(optk)"
+  },
+  "keysCompactOverOptMax": {
+   "value": "1.3",
+   "source": "keysk.json k = 10, K >= 1e5: max rate(compact)/rate(optk)"
+  },
+  "keysOptOverCompactMemMin": {
+   "value": "1.6",
+   "source": "keysk.json k = 10, K >= 1e5: min peak_bytes(optk)/peak_bytes(compact)"
+  },
+  "keysOptOverCompactMemMax": {
+   "value": "3.2",
+   "source": "keysk.json k = 10, K >= 1e5: max peak_bytes(optk)/peak_bytes(compact)"
+  },
+  "keysCompactOverRecMin": {
+   "value": "1.1",
+   "source": "keysk.json k = 10, K >= 1e5: min rate(compact)/rate(recompute); compact promotes no key there"
+  },
+  "keysCompactOverRecMax": {
+   "value": "1.4",
+   "source": "keysk.json k = 10, K >= 1e5: max rate(compact)/rate(recompute)"
+  },
+  "coresSpeedEightGc": {
+   "value": "2.8",
+   "source": "cores.json gcluster: rate(optk, 8 threads)/rate(optk, 1 thread)"
+  },
+  "coresSpeedEightRe": {
+   "value": "6.6",
+   "source": "cores.json rees46: rate(optk, 8 threads)/rate(optk, 1 thread)"
+  },
+  "coresSpeedTwelveGc": {
+   "value": "2.9",
+   "source": "cores.json gcluster: rate(optk, 12 threads)/rate(optk, 1 thread)"
+  },
+  "coresSpeedTwelveRe": {
+   "value": "8.0",
+   "source": "cores.json rees46: rate(optk, 12 threads)/rate(optk, 1 thread)"
+  },
+  "coresThrMaxGc": {
+   "value": "26.8M",
+   "source": "cores.json gcluster: max rate of optk"
+  },
+  "coresThrMaxRe": {
+   "value": "2.2M",
+   "source": "cores.json rees46: max rate of optk"
+  },
+  "coresReOnePct": {
+   "value": "20",
+   "source": "cores.json rees46 optk 1 thread: 100 processed/events (8441856/42448764, truncated True): the one-thread rate covers this prefix"
+  },
+  "multiSharedSpeedSixteen": {
+   "value": "1.2",
+   "source": "multi.json Q = 16, slide 1: rate(rowstackrt shared)/rate(rowstackrt unshared)"
+  },
+  "multiSharedMemSixteen": {
+   "value": "1.8",
+   "source": "multi.json Q = 16, slide 1: peak_bytes(unshared)/peak_bytes(shared)"
+  },
+  "multiRtOverPwSixteen": {
+   "value": "2.0",
+   "source": "multi.json Q = 16, slide 60: rate(rowstackrt shared)/rate(perwindow)"
+  },
+  "disThrOooMin": {
+   "value": "3.4M",
+   "source": "ooo.json synthetic, late_pct 10: min rate of ooo (immediate)"
+  },
+  "disThrOooMax": {
+   "value": "5.7M",
+   "source": "ooo.json synthetic, late_pct 10: max rate of ooo (immediate)"
+  },
+  "disOooOverFibaMin": {
+   "value": "2.0",
+   "source": "ooo.json, all 12 scenarios: min rate(ooo)/rate(fiba)"
+  },
+  "disOooOverFibaMax": {
+   "value": "7.0",
+   "source": "ooo.json, all scenarios: max rate(ooo)/rate(fiba)"
+  },
+  "disFibaOverOooMem": {
+   "value": "147",
+   "source": "ooo.json, all scenarios: min peak_bytes(fiba)/peak_bytes(ooo)"
+  },
+  "disOooBitsMin": {
+   "value": "1.45",
+   "source": "ooo.json, the three table rows: min bits_mean of ooo (immediate)"
+  },
+  "disOooBitsMax": {
+   "value": "337",
+   "source": "ooo.json, the three table rows: max bits_mean of ooo (immediate)"
+  },
+  "disAtKExactMin": {
+   "value": "8.0",
+   "source": "ooo.json, the three rows: min 100 frac_exact of ooo at q = 0.99"
+  },
+  "disAtKExactMax": {
+   "value": "94",
+   "source": "ooo.json, the three rows: max 100 frac_exact of ooo at q = 0.99"
+  },
+  "disKslackExactMin": {
+   "value": "0.9",
+   "source": "ooo.json, the three rows: min 100 frac_exact of kslack at q = 0.99"
+  },
+  "disKslackExactMax": {
+   "value": "3.0",
+   "source": "ooo.json, the three rows: max 100 frac_exact of kslack at q = 0.99"
+  },
+  "disKslackDropMax": {
+   "value": "0.14",
+   "source": "ooo.json, the three rows: max dropped/events of kslack at q = 0.99, %, two significant digits (events later than lambda)"
+  },
+  "disAtKDropMax": {
+   "value": "0.11",
+   "source": "ooo.json, the three rows: max dropped/events of ooo delayed by lambda (q = 0.99), %, two significant digits (events older than the window start, i.e. delayed by more than tau + lambda); by row: 0.0000, 0.0004, 0.1116"
+  },
+  "disKslackOverAtKMin": {
+   "value": "7.4",
+   "source": "ooo.json, the three rows: min rate(kslack 0.99)/rate(ooo delayed by lambda, 0.99)"
+  },
+  "disKslackOverAtKMax": {
+   "value": "9.6",
+   "source": "ooo.json, the three rows: max of the same"
+  },
+  "disCbThrOoo": {
+   "value": "10.2M",
+   "source": "ooo.json Citi Bike tau 1 h: rate of ooo (immediate)"
+  },
+  "disCbThrInorder": {
+   "value": "78.1M",
+   "source": "ooo.json Citi Bike tau 1 h: rate of inorder"
+  },
+  "disCbKHours": {
+   "value": "3.6",
+   "source": "ooo.json Citi Bike tau 1 h: slack bound lambda (field K)/3.6e6 of kslack at q = 0.99"
+  },
+  "disKslackOverAtKAllMin": {
+   "value": "7.2",
+   "source": "ooo.json, all 12 scenarios: min rate(kslack 0.99)/rate(ooo delayed by lambda, 0.99)"
+  },
+  "disKslackOverAtKAllMax": {
+   "value": "13",
+   "source": "ooo.json, all 12 scenarios: max of the same"
+  },
+  "disKslackDropAllMax": {
+   "value": "0.50",
+   "source": "ooo.json, all 12 scenarios: max dropped/events of kslack at q = 0.99, %, two significant digits"
+  },
+  "disAtKDropAllMax": {
+   "value": "0.12",
+   "source": "ooo.json, all 12 scenarios: max dropped/events of ooo delayed by lambda (q = 0.99), %, two significant digits"
+  },
+  "disOooOverFibaRowsMin": {
+   "value": "2.3",
+   "source": "ooo.json, the three rows: min rate(ooo)/rate(fiba)"
+  },
+  "disOooOverFibaRowsMax": {
+   "value": "6.3",
+   "source": "ooo.json, the three rows: max rate(ooo)/rate(fiba)"
+  },
+  "aggOverheadMin": {
+   "value": "1.5",
+   "source": "sum.json: min over (regex, tau, slide) of rate(rowstackrt, count)/rate(rowstackrt, weighted)"
+  },
+  "aggOverheadMax": {
+   "value": "2.5",
+   "source": "sum.json: max of the same"
+  },
+  "aggFineSpeedMin": {
+   "value": "51",
+   "source": "sum.json slide 1: min rate(rowstackrt, weighted)/rate(perwindow, weighted)"
+  },
+  "aggFineSpeedMax": {
+   "value": "2{,}576",
+   "source": "sum.json slide 1: max of the same"
+  },
+  "semNextSpreadPct": {
+   "value": "11",
+   "source": "sem.json: max over next-match queries ['A(B|C)*D'] of 100(max/min - 1) of rowstackrt rates over tau (100, 1000, 10000, 100000, 1000000)"
+  },
+  "semContSpreadPct": {
+   "value": "9.4",
+   "source": "sem.json: max over contiguity queries ['AB+C'] of 100(max/min - 1) of rowstackrt rates over tau (1000, 10000, 100000, 1000000)"
+  },
+  "semPsPrefixMin": {
+   "value": "\\ensuremath{1.5\\cdot 10^{5}}",
+   "source": "sem.json: fewest events processed by the per-start runs that the budget stopped (tau >= 1e4)"
+  },
+  "semPsPrefixMax": {
+   "value": "\\ensuremath{1.1\\cdot 10^{6}}",
+   "source": "sem.json: most events of the same"
+  },
+  "semNegSpreadPct": {
+   "value": "13",
+   "source": "sem.json: max over negation queries ['A!BC', 'A(!BC)*D', 'A![BC]D!AE'] of 100(max/min - 1) of rowstackrt rates over tau (100, 1000, 10000, 100000, 1000000)"
+  },
+  "semNegOursMin": {
+   "value": "7.9M",
+   "source": "sem.json: min rowstackrt rate over the negation queries and the five windows"
+  },
+  "semNegOursMax": {
+   "value": "17.0M",
+   "source": "sem.json: max of the same"
+  },
+  "semNegSpeedMin": {
+   "value": "1{,}051",
+   "source": "sem.json tau 1e5: min over negation queries of rate(rowstackrt)/rate(perstart); [1545, 1351, 1051]"
+  },
+  "semNegSpeedMax": {
+   "value": "1{,}545",
+   "source": "sem.json tau 1e5: max of the same"
+  },
+  "memSuseRssMin": {
+   "value": "6.5",
+   "source": "suse_mem.json suse |S| = 500, tau >= 4000: min rss/2^20, MB"
+  },
+  "memSuseRssMax": {
+   "value": "17.8",
+   "source": "the same: max, MB"
+  },
+  "memSuseGapMin": {
+   "value": "79",
+   "source": "suse_mem.json suse |S| = 500, tau >= 4000: min err_log10_median (orders of magnitude)"
+  },
+  "memSuseGapMax": {
+   "value": "588",
+   "source": "the same: max"
+  },
+  "memSuseThrMin": {
+   "value": "259",
+   "source": "suse_mem.json suse |S| = 500, tau >= 4000: min rate"
+  },
+  "memSuseThrMax": {
+   "value": "268",
+   "source": "the same: max rate"
+  },
+  "memVshBytesMax": {
+   "value": "23",
+   "source": "suse_mem.json vsh eps 0.01, all tau: max bytes/1024, kB (binary, as everywhere)"
+  },
+  "memVshWidthMax": {
+   "value": "5.7",
+   "source": "suse_mem.json vsh eps 0.01, all tau: max width_log10_max"
+  },
+  "memVshCertified": {
+   "value": "all 12",
+   "source": "suse_mem.json: vsh records with certified true"
+  },
+  "memExactRssMax": {
+   "value": "3.7",
+   "source": "suse_mem.json exact, all tau: max rss/2^20, MB"
+  },
+  "memExactBytesMax": {
+   "value": "63",
+   "source": "suse_mem.json exact, all tau: max bytes/1024, kB (binary, as everywhere)"
+  },
+  "memExactThrMin": {
+   "value": "50.2M",
+   "source": "suse_mem.json exact, all tau: min rate"
+  },
+  "magDigitCount": {
+   "value": "752{,}999",
+   "source": "e9_magnitude.json A(B|C)*D, tau 1e+07, rowstackrt: decimal digits of the count, floor(log10 N) + 1 = floor(752998.31) + 1 (v1 magDigits rounds log10 N)"
+  },
+  "flinkNativeThrCoarse": {
+   "value": "11.5M",
+   "source": "flink.json grid tau 1 h, k = 2: rate of flink-perwindow (WindowOperator)"
+  },
+  "flinkNativeThrFine": {
+   "value": "18.4k",
+   "source": "flink.json grid tau 1 h: rate of flink-perwindow at the largest completed k = 3600"
+  },
+  "flinkNativeFailK": {
+   "value": "none",
+   "source": "flink.json grid tau 1 h: smallest k where flink-perwindow timed out or failed"
+  },
+  "flinkAbaxThrMin": {
+   "value": "10.3M",
+   "source": "flink.json grid tau 1 h: min rate of flink-abax over k"
+  },
+  "flinkAbaxThrMax": {
+   "value": "12.1M",
+   "source": "flink.json grid tau 1 h: max rate of flink-abax over k"
+  },
+  "flinkSpeedFine": {
+   "value": "628",
+   "source": "flink.json grid tau 1 h, k = 3600: rate(flink-abax)/rate(flink-perwindow) (flink-perwindow truncated True)"
+  },
+  "flinkCross": {
+   "value": "60",
+   "source": "flink.json grid tau 1 h: smallest k from which flink-abax is ahead of flink-perwindow at every larger k"
+  },
+  "flinkCppOverOperator": {
+   "value": "6.8",
+   "source": "flink.json grid tau 1 h: median over k of rate(cpp-rowstackrt)/rate(flink-abax)"
+  },
+  "flinkNativeOverAbaxCoarse": {
+   "value": "0.95",
+   "source": "flink.json grid tau 1 h, k = 2: rate(flink-perwindow)/rate(flink-abax)"
+  },
+  "flinkKMax": {
+   "value": "3{,}600",
+   "source": "flink.json grid tau 1 h: largest k"
+  },
+  "flinkPfOverNativeMin": {
+   "value": "0.98",
+   "source": "flink.json grid tau 1 h: min over k of rate(flink-perwindow-pf)/rate(flink-perwindow) (WindowOperator overhead)"
+  },
+  "flinkPfOverNativeMax": {
+   "value": "25",
+   "source": "flink.json grid tau 1 h: max of the same"
+  },
+  "flinkSpeedFinePf": {
+   "value": "26",
+   "source": "flink.json grid tau 1 h, k = 3600: rate(flink-abax)/rate(flink-perwindow-pf)"
+  },
+  "flinkPfCross": {
+   "value": "60",
+   "source": "flink.json grid tau 1 h: the same against flink-perwindow-pf"
+  },
+  "flinkCppSameOverOperator": {
+   "value": "9.4",
+   "source": "flink.json grid tau 1 h: median over k of rate(cpp-rowstack)/rate(flink-abax) (same algorithm)"
+  },
+  "enumCepLastWindow": {
+   "value": "128",
+   "source": "enum.json grid suse_seq: largest window N (events) FlinkCEP completed"
+  },
+  "enumCoreLastWindow": {
+   "value": "1{,}024",
+   "source": "enum.json grid suse_seq: largest window N (events) CORE completed"
+  },
+  "enumAbaxOverCepMin": {
+   "value": "850",
+   "source": "enum.json grid suse_seq: min over completed N of proc_s(flinkcep)/proc_s(rowstackrt), two significant digits (proc_s has 1 us resolution)"
+  },
+  "enumAbaxOverCepMax": {
+   "value": "\\ensuremath{2.1\\cdot 10^{7}}",
+   "source": "enum.json grid suse_seq: max of the same"
+  },
+  "enumMatchesAtLast": {
+   "value": "1{,}048{,}576",
+   "source": "enum.json grid suse_seq N = 128: matches FlinkCEP enumerated"
+  },
+  "enumCepFailWindow": {
+   "value": "160",
+   "source": "enum.json grid suse_seq: N at which FlinkCEP timed out (300 s) or ran out of memory"
+  },
+  "enumCoreFailWindow": {
+   "value": "2{,}048",
+   "source": "enum.json grid suse_seq: N at which CORE timed out (300 s) or ran out of memory"
+  },
+  "enumAgree": {
+   "value": "224 of 224",
+   "source": "enum.json: records whose count agrees with inverse/bigint (agrees true) among those with an agrees field"
+  },
+  "enumCbCepLastTau": {
+   "value": "17.5\\,s",
+   "source": "enum.json grid citibike (first 1e5 events): largest tau FlinkCEP completed"
+  },
+  "enumCbCoreLastTau": {
+   "value": "40\\,s",
+   "source": "enum.json grid citibike: largest tau CORE completed"
+  },
+  "enumCbAbaxOverCepMin": {
+   "value": "36",
+   "source": "enum.json grid citibike: min over completed tau of proc_s(flinkcep)/proc_s(rowstackrt), two significant digits"
+  },
+  "enumCbAbaxOverCepMax": {
+   "value": "\\ensuremath{1.3\\cdot 10^{5}}",
+   "source": "enum.json grid citibike: max of the same"
+  }
+ },
+ "stubs": [],
+ "failed_sections": [],
+ "notes": [
+  "digest check: 460 sel records with u64/u128/double that the selector did not admit (no prediction >= 0) are left out; their digests differ (wrap-around), none is a selector candidate"
+ ],
+ "figures": [
+  "fig_ooo",
+  "fig_recall",
+  "fig_states",
+  "fig_vsh",
+  "v2_burst",
+  "v2_enum",
+  "v2_flink",
+  "v2_flink_body",
+  "v2_fresh_all",
+  "v2_keys_all",
+  "v2_multi",
+  "v2_real",
+  "v2_real_body",
+  "v2_scal",
+  "v2_scale",
+  "v2_scale_body",
+  "v2_sel",
+  "v2_sel_map",
+  "v2_state_body",
+  "v2_tail",
+  "v2_tail_all",
+  "v2_teaser"
+ ],
+ "tables": [
+  "table2_abl",
+  "table2_abl_num",
+  "table2_alerts",
+  "table2_calib",
+  "table2_cpu",
+  "table2_data",
+  "table2_flink_full",
+  "table2_mem",
+  "table2_mem_full",
+  "table2_ooo",
+  "table2_ooo_full",
+  "table2_real_full",
+  "table2_real_full_key",
+  "table2_sel_fixed",
+  "table2_semantics",
+  "table2_settings",
+  "table2_sum"
+ ],
+ "v1_repair": {
+  "changed": [
+   {
+    "macro": "magCoarseThr",
+    "old": "18.6M",
+    "new": "19.0M"
+   },
+   {
+    "macro": "magCoarseWidth",
+    "old": "9.12",
+    "new": "7.87"
+   },
+   {
+    "macro": "magFineThr",
+    "old": "17.9M",
+    "new": "18.2M"
+   },
+   {
+    "macro": "regCoarseWidthMax",
+    "old": "16.9",
+    "new": "21.0"
+   },
+   {
+    "macro": "regGapMin",
+    "old": "7",
+    "new": "6"
+   },
+   {
+    "macro": "regVshKBMax",
+    "old": "20",
+    "new": "19"
+   },
+   {
+    "macro": "vshThr",
+    "old": "23.2M",
+    "new": "24.2M"
+   }
+  ],
+  "not_in_numbers_tex": []
+ }
+}

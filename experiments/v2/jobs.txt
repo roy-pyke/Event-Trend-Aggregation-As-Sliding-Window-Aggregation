@@ -1,0 +1,12 @@
+# One timed experiment per line, run in order by experiments/v2/jobrunner.sh (AC power only, one at a time).
+# Prefix quiet: = wait until experiments/v2/.agents_busy is absent. The Flink and FlinkCEP/CORE harnesses were reviewed on 2026-11-20 (flink/STATUS.md, enum/STATUS.md);
+# both are quiet (several JVM threads) and run after the rebuild; the optk re-run (keyed selector fix, bench_v2 only) comes before cores, which also uses optk; the latency run stays last.
+# The build line is chained with the keyed and VSH re-runs so that nothing runs on a stale binary if the build fails.
+python3 -I experiments/v2/run2.py fresh burst keys ooo sum alerts multi suse_mem
+python3 -I experiments/v2/run2.py scal
+cmake --build build2 --target bench_v2 bench_span test_engines -j 8 && ./build2/test_engines 1 && { python3 -I experiments/v2/run2.py realk freshk keysk; python3 -I experiments/v2/rerun_vsh.py; }
+quiet python3 -I experiments/v2/run_flink.py
+cmake --build build2 --target bench_v2 -j 8 && python3 -I experiments/v2/rerun_optk.py
+quiet python3 -I experiments/v2/run_enum.py
+quiet python3 -I experiments/v2/run2.py cores
+quiet python3 -I experiments/v2/run2.py lat

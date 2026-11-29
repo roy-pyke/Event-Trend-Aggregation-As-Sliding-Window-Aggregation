@@ -1,0 +1,20 @@
+{
+ "dataset": "REES46 multi-category store 2019-Oct",
+ "events": 42448764,
+ "key": "user",
+ "keys": 3022290,
+ "span": 2678399,
+ "ts_unit": "s",
+ "type_counts": {
+  "C": 926516,
+  "P": 742849,
+  "V": 40779399
+ },
+ "types": {
+  "C": "cart",
+  "P": "purchase",
+  "R": "remove_from_cart",
+  "V": "view"
+ },
+ "value": "price"
+}

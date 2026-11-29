@@ -1,0 +1,19 @@
+# fitted by experiments/v2/run2.py fit_calibration from results/v2/cal_runs.json
+# plan/num alpha_ns beta_ns_per_unit [gamma_ns_per_unit_per_limb, bigint only]
+inverse/bigint 41.6732 2.65277 0.198618
+inverse/u128 0 1.15916
+perstart/bigint 89.02 4.11591 0.0996164
+perstart/u128 19.9048 0.574089
+perstart/xfloat 39.9798 1.60133
+perwindow/bigint 4.04783 5.4006 0.114918
+perwindow/u128 2.96623 1.0354
+perwindow/xfloat 5.58776 2.59241
+recompute/bigint 1.67736 6.07967 0.10866
+recompute/u128 5.4275 1.34491
+recompute/xfloat 4.47247 4.36835
+rowstack/bigint 96.7285 12.9123 0.699685
+rowstack/u128 48.7037 0.196105
+rowstack/xfloat 44.6958 1.11944
+rowstackrt/bigint 214.115 14.9944 0.807049
+rowstackrt/u128 64.3016 0.306308
+rowstackrt/xfloat 62.4409 1.07191

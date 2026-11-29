@@ -1,0 +1,14 @@
+{
+	"initialization_time_ns": 133291,
+	"runtime_ns": 2467319500,
+	"average_latency_ns": 2100,
+	"max_latency_ns": 180042,
+	"min_latency_ns": 208,
+	"final_matches": 239583,
+	"final_partial_matches": 230948,
+	"detected_matches": 239742,
+	"detected_partial_matches": 231147,
+	"processed_events": 458326,
+	"observed_timestamps": [1000, 50000, 200000, 400000],
+	"observed_matches": [317, 239583, 239583, 239583]
+}

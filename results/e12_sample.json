@@ -1,0 +1,74 @@
+[
+ {
+  "bench": "sample",
+  "regex": "A(B|C)*D",
+  "window": 1000,
+  "seconds_per_sample": 2.7e-05,
+  "mean_match_length": 246.8,
+  "exp": "e12",
+  "query": "A(B|C)*D"
+ },
+ {
+  "bench": "sample",
+  "regex": "A(B|C)*D",
+  "window": 10000,
+  "seconds_per_sample": 0.000179,
+  "mean_match_length": 2469.4,
+  "exp": "e12",
+  "query": "A(B|C)*D"
+ },
+ {
+  "bench": "sample",
+  "regex": "A(B|C)*D",
+  "window": 100000,
+  "seconds_per_sample": 0.002041,
+  "mean_match_length": 24850.2,
+  "exp": "e12",
+  "query": "A(B|C)*D"
+ },
+ {
+  "bench": "sample",
+  "regex": "A(B|C)*D",
+  "window": 1000000,
+  "seconds_per_sample": 0.017962,
+  "mean_match_length": 250322.4,
+  "exp": "e12",
+  "query": "A(B|C)*D"
+ },
+ {
+  "bench": "sample",
+  "regex": "ABCD",
+  "window": 1000,
+  "seconds_per_sample": 1.3e-05,
+  "mean_match_length": 4.0,
+  "exp": "e12",
+  "query": "ABCD"
+ },
+ {
+  "bench": "sample",
+  "regex": "ABCD",
+  "window": 10000,
+  "seconds_per_sample": 0.0001,
+  "mean_match_length": 4.0,
+  "exp": "e12",
+  "query": "ABCD"
+ },
+ {
+  "bench": "sample",
+  "regex": "ABCD",
+  "window": 100000,
+  "seconds_per_sample": 0.001052,
+  "mean_match_length": 4.0,
+  "exp": "e12",
+  "query": "ABCD"
+ },
+ {
+  "bench": "sample",
+  "regex": "ABCD",
+  "window": 1000000,
+  "seconds_per_sample": 0.010728,
+  "mean_match_length": 4.0,
+  "exp": "e12",
+  "query": "ABCD"
+ }
+]

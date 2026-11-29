@@ -1,0 +1,22 @@
+{
+ "dataset": "DEBS 2022 GC trading data, 2021-11-08 (trade ticks)",
+ "events": 11208446,
+ "key": "symbol",
+ "keys": 4840,
+ "repeated_rows": 586074,
+ "rows_with_trade": 11794520,
+ "span": 56104992,
+ "symbols": 4840,
+ "ts_unit": "ms",
+ "type_counts": {
+  "D": 2928425,
+  "F": 5302140,
+  "U": 2977881
+ },
+ "types": {
+  "D": "down tick",
+  "F": "unchanged",
+  "U": "up tick"
+ },
+ "value": "last-trade price"
+}

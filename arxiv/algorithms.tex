@@ -1,0 +1,289 @@
+\section{Plans for the Window Product}
+\label{sec:algorithms}
+
+The counters of prior work evaluate the window product at a cost per event that grows with the number $k$ of
+windows or with the window content $m$ (Table~\ref{tab:sota}). This section adds three plans whose operations
+per event, beyond those per result, do not depend on window and slide: amortised for \rowstack, in the worst
+case for \rowstackrt{} while the window's event count varies by at most a constant factor
+(Theorem~\ref{thm:rt}), and for \inverse{} on invertible event matrices in exact arithmetic. These are arithmetic operations; with exact
+integers and Kleene closure their operands have up to $\Theta(m)$ bits (Section~\ref{sec:numbers}).
+
+\subsection{The plan space}
+\label{sec:planspace}
+
+Every plan below evaluates the row $\ez^{\top}\M{c_1}\cdots\M{c_m}$ of each window, or of each $w_j^{-}$ under span
+semantics, which is all Theorem~\ref{thm:reduction} needs. A
+\emph{plan} is a way to evaluate this row: where the product is split and how it is bracketed
+(associativity), whether $\M{c} = I + \T{c}$ is expanded (distributivity), which partial results are kept
+between events, and which number type is used. Table~\ref{tab:plans} lists six plans and their costs in the selector's model
+(Section~\ref{sec:plans-cost}).
+
+\begin{proposition}
+\label{prop:plans}
+The six plans of Table~\ref{tab:plans} return the same state-count row for every window (\inverse{} wherever it
+applies, Section~\ref{sec:inverse}); the model
+charges them the listed additions and multiply-adds per relevant event{}.
+\end{proposition}
+
+\begin{table}[t]
+\caption{The six plans and their operations per relevant event in the selector's model ($\bar d$, $\bar d'$:
+mean numbers of column and of row additions of an event, Section~\ref{sec:rowstack}; $\rpe$: results per
+relevant event). Table~\ref{tab:sota} gives the costs per system.}
+\label{tab:plans}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l@{\ \ }l@{\ \ }l@{\ \ }l@{}}
+\toprule
+plan & keeps$^{\dagger}$ & operations & origin \\
+\midrule
+per-window & $k$ rows & $k\bar d + 2\rpe n$ & GRETA, COGRA \\
+per-start & $m_s$ rows & $m_s\bar d + \rpe\,m_s n$ & A-Seq \\
+recompute & --- & $1 + \rpe\,m\,\bar d$ & prefix counters \\
+\rowstack & matrices, rows & $n\bar d + 2n\bar d' + n^2 + \rpe n$ & this paper \\
+\rowstackrt & same per segment & $n\bar d + 3n\bar d' + 2n^2 + \rpe n$ & this paper \\
+\inverse$^{\ddagger}$ & one matrix & $n\bar d + n\bar d' + \rpe n$ & this paper \\
+\bottomrule
+\multicolumn{4}{@{}l}{$^{\dagger}$\,The last four plans also buffer the symbols. Span: $\rpe = 1$, no per-window plan.} \\
+\multicolumn{4}{@{}l}{$^{\ddagger}$\,Skip-till-any-match with invertible event matrices only (Section~\ref{sec:inverse}).}
+\end{tabular}
+\end{table}
+
+All six evaluate the same product. Per-window counters fold it from the left, eagerly, in
+one row per open window instance. The recompute plan folds it at query time. Per-start counters expand it by the
+first event of a partial match into one summand per start event, $\rho(w) = \ez^{\top} + \sum_j \ez^{\top}\T{c_j}\M{c_{j+1}}\cdots\M{c_m}$,
+and add up the $m_s$ rows per result. A running sum would subtract the expiring row, under
+Kleene closure typically the largest. In floating point this cancels catastrophically, as for \inverse{}
+(Section~\ref{sec:numbers}).
+\rowstack{} and \rowstackrt{} defer the left vector and keep the product split into segments. \inverse{} keeps
+the whole product. Per-event counters (SuSe-style), at $O(m\,n^2)$ per event, are a dominated baseline. The
+approximate histogram of Section~\ref{sec:vsh} is not a plan.
+
+
+\para{No plan dominates.} Under window semantics, $\rpe = k/m$: the new plans cost $O(n^2 + \rpe\,n)$ per event, per-window
+counters and the recompute plan $\Theta(k\,\bar d)$. The latter are cheaper below a
+crossover the model puts at $k$ of a few tens for CEP automata%
+{} (measured for \rowstackrt: $\scalSlideCrossKleene$ to $\scalSlideCrossSeq$,
+Section~\ref{sec:exp-select}).
+The term $\rpe\,n$ pays for results, which outnumber events below a slide of one inter-arrival time.
+
+\para{Prior counters as plans.} Per-window counters are the strategy of GRETA and COGRA, per-start counters
+that of A-Seq. When \abaxopt{} selects either, it runs their strategy.
+A-Seq supports sequence patterns without Kleene closure, and our per-start plan generalises its start-event
+marking to automata. GRETA and COGRA also support adjacent-event predicates, which no plan here does. Our
+per-window plan uses COGRA's coarsest granularity.
+
+\para{Window aggregation as a plan.}\label{sec:generic}
+By Theorem~\ref{thm:reduction} we need a FIFO window over the relevant events with \textsc{push}$(c)$,
+\textsc{pop} (the oldest event expires) and \textsc{row}, which returns $\rho = \ez^{\top}\M{c_1}\cdots\M{c_m}$.
+Sliding-window aggregation algorithms for monoids~\cite{swag-tutorial} do this, the best in $O(1)$
+monoid operations per step. \emph{Two-stacks} keeps the newer part of the window on a back stack with its
+running product and the older part on a front stack of suffix products.
+An empty front stack is refilled by \emph{flipping} the back stack, and DABA~\cite{daba,daba-journal}
+de-amortises the flip. As black boxes, both pay $\Theta(n^3)$ operations per matrix product and store $\Theta(n^2)$
+numbers per event: $10^6$ events of a five-state automaton occupy \scalGenericMemSeq\,MB. Three observations
+remove this cost.
+
+\subsection{\rowstack: structure-aware two-stacks}
+\label{sec:rowstack}
+
+\para{(1) Events are near-identity matrices.} $\M{c}$ differs from the identity in at most $d$ entries: appending
+an event, $P \leftarrow P\,\M{c}$, is a set of column additions (column $q$ gains column $p$ for every
+$c$-transition $p \to q$), $O(nd)$ additions and no multiplication, and prepending, $P \leftarrow
+\M{c}\,P$, the corresponding row additions. Events are never lifted to matrices: the window stores one byte per
+event, its symbol; the additions of a symbol are precompiled to run in place (through a temporary copy if
+$\delta_c$ has a cycle of length at least two or the match semantics is not skip-till-any-match).
+
+\para{(2) Queries need one row.} Only $\rho$ is ever read, the $z_0$-row $\mathit{top}$ of the front product times the back
+matrix. The front stack thus needs only the $z_0$-row of each of its suffix products, $n$
+numbers instead of $n^2$. A backward sweep yields these rows: it prepends the events one by one to an
+accumulator matrix $G$ and records its $z_0$-row.
+
+\para{(3) Rows can be recomputed from the bytes.} The front segment $\sigma$ is cut into chunks of $\zeta$ events
+with one full suffix matrix, the \emph{boundary matrix}, per chunk boundary. Only the chunk being evicted has
+rows, recomputed from the next boundary matrix (Figure~\ref{fig:rowstack});
+$\zeta = \max(64, \lceil\sqrt{n|\sigma|}\,\rceil)$ balances $|\sigma|/\zeta$ matrices against $\zeta$ rows.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\footnotesize,
+  ev/.style={draw,minimum width=0.5cm,minimum height=0.5cm,inner sep=0pt,anchor=south west},
+  gone/.style={ev,draw=black!30,text=black!30},
+  mat/.style={draw,fill=black!15,minimum width=0.5cm,minimum height=0.5cm,inner sep=0pt,anchor=south west},
+  rw/.style={draw,fill=black!15,minimum width=0.5cm,minimum height=0.18cm,inner sep=0pt,anchor=south west}]
+  \foreach \i/\c/\s in {0/A/gone,1/B/gone,2/B/ev,3/C/ev,4/A/ev,5/B/ev,6/A/ev,7/C/ev,8/B/ev,9/B/ev,10/A/ev,11/B/ev,12/C/ev,13/B/ev}
+    \node[\s] at (\i,0) {$\c$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (0.05,-0.2) -- (3.95,-0.2) node[midway,below=3pt] {chunk 0};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (4.05,-0.2) -- (7.95,-0.2) node[midway,below=3pt] {chunk 1};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (8.05,-0.2) -- (13.95,-0.2) node[midway,below=3pt] {back};
+  \draw[dashed] (4,0) -- (4,3.6);
+  \draw[dashed] (8,0) -- (8,3.6);
+  \foreach \i in {2,3} \node[rw] at (\i,1.5) {};
+  \node[anchor=west] at (1.9,2.45) {$z_0$-rows};
+  \node[anchor=east] at (1.9,1.7) {$\mathit{top}$};
+  \node[mat] at (4,1.5) {};
+  \node[anchor=west] at (5.1,2.0) {$R_1$};
+  \node[mat] at (8,1.5) {};
+  \node[anchor=west] at (9.1,2.0) {$\mathit{Bk}$};
+  \node[anchor=west] at (4.2,3.2) {boundary matrix};
+  \node[anchor=west] at (8.2,3.2) {back matrix};
+\end{tikzpicture}
+\caption{State of \rowstack{} (Example~\ref{ex:abc}, chunks of four events): the symbols, the
+remaining $z_0$-rows of chunk~0 (being evicted), the boundary matrix $R_1 = \M{A}\M{B}\M{A}\M{C}$ of chunk~1,
+the back matrix $\mathit{Bk}$; $\rho = \mathit{top}\cdot\mathit{Bk}$. Grey: expired symbols.}
+\label{fig:rowstack}
+\end{figure}
+
+
+
+
+
+\begin{theorem}
+\label{thm:rowstack}
+\rowstack{} maintains $\rho$ with $O(nd)$ arithmetic operations
+per push, $O(n^2)$ per pop, and $O(nd)$ amortised per event for flips and chunk sweeps. Besides
+one byte per window event, it stores $O\bigl(\lceil |\sigma|/\zeta\rceil\,n^2 + \zeta\,n\bigr)$ numbers for a front
+segment $\sigma$, i.e., $O(n^{1.5}\sqrt{m} + n^2)$ for this $\zeta$.
+\end{theorem}
+
+Every event is swept at most twice, in the flip and when its chunk is loaded; correctness follows from associativity{}.
+
+\subsection{\rowstackrt: bounded work per event}
+\label{sec:rt}
+
+A flip can perform $\Theta(nd\,m)$ operations at once for a back stack of $m$ events. \rowstackrt{} bounds the
+work per event (Theorem~\ref{thm:rt}): a push costs $O(n^2)$ operations in the worst case and a pop
+$O(n^2)$ per segment. The standard remedy is DABA over full matrices; \rowstackrt{}
+de-amortises within the row and chunk layout and never multiplies two matrices.
+
+
+The window is $\sigma_1 \cdots \sigma_h \cdot \mathit{back}$. A \emph{frozen segment} $\sigma_i$ stores
+its product $A_i$ and, once swept, its boundary matrices and its oldest chunk's rows. Let $\Phi$ events lie
+in frozen segments and $b$ in the back.
+\begin{itemize}
+\item \emph{Freezing.} If an operation leaves $b > \Phi$, the back part is frozen into
+  $\sigma_{h+1}$ (swept at once if $\Phi = 0$) and restarts empty.
+\item \emph{Background sweep.} Every operation performs two steps $G \leftarrow \M{c}\,G$ of the backward sweep
+  of the oldest unswept segment. A pop performs them before it evicts.
+\item \emph{Chunk look-ahead.} While a chunk of $\sigma_1$ is evicted, every pop first sweeps one step for
+  the rows of the next chunk.
+\item \emph{Queries: the row chain.} After a pop, $\rho = \mathit{top} \cdot A_2 \cdots A_h \cdot \mathit{Bk}$,
+  where $\mathit{top}$ is the current row of $\sigma_1$. The product is evaluated from the left as
+  row-times-matrix products, so $A_2 \cdots A_h$ is never formed. A push sets
+  $\rho \leftarrow \rho\,\M{c}$.
+\end{itemize}
+
+\begin{theorem}
+\label{thm:rt}
+In \rowstackrt, (i) a window of at most $m$ events is held in $h \le \log_2 (m+1)$ segments; (ii) the sweep of a
+segment is complete before the segment becomes the oldest one, and the rows of a chunk are complete before its
+first event becomes the oldest; (iii) in the worst case every push performs $O(n^2)$ arithmetic operations and
+every pop $O(n^2)$ operations plus $h$ row-times-matrix products, $O(h\,n^2)$ in total, and no operation
+multiplies two matrices; (iv) besides one byte per window event, $O(n^{1.5}\sqrt{m} + n^2\log m)$ numbers are
+stored if the window never holds more than $m$ events. If the window has held between $m_0$ and $m_1$ events
+since its oldest segment was frozen, then $2^{h-3} < m_1/(m_0+1)$, so a pop costs
+$O(n^2(1 + \log(m_1/(m_0+1))))$; in particular $h \le 2$ when $m_1 \le m_0 + 1$, as for a count-based window from
+its second filling on, and then every operation costs $O(n^2)$.
+\end{theorem}
+
+\para{Proof idea.} Every operation increases $b - \Phi$ by one, so a freeze happens exactly when $b = \Phi + 1$;
+every segment is therefore longer than all older ones together, which gives (i). The segment $\sigma_2$ was
+frozen when the window had $2|\sigma_2| - 1 \ge m_0$ events, and later segments at least double the total, which
+gives the bound on $m_1/(m_0+1)$. For (ii), more operations occur between two consecutive freezes than the older segment has
+events, each with two sweep steps, and a chunk lasts for at least as many pops as the next chunk has events.
+For (iii), a push and a freeze only add and copy, and a pop evaluates the chain of $h$ products.
+
+A variant with a \emph{matrix tail} keeps $\Pi = A_2\cdots A_h$ as a matrix, so a pop needs two row-times-matrix
+products. But a freeze takes one matrix product, and rebuilding $\Pi$ when $\sigma_1$ expires takes up to $h-3$ products: $\Theta(h\,n^3)$
+operations in the worst case instead of $O(h\,n^2)$. For windows with a constant number of events, once the
+filling-phase segments have expired ($h \le 2$, $\Pi \in \{I, A_2\}$), the two coincide up to one
+product with the identity matrix per freeze, which our implementation does not skip.
+Section~\ref{sec:exp-latency} compares the two.
+
+\subsection{\inverse: eviction by subtraction}
+\label{sec:inverse}
+\label{sec:invertible}
+
+Window aggregation is trivial when the monoid elements are invertible. \inverse{} then maintains the window
+product $P$: $P \leftarrow P\,\M{c}$ on arrival, and $P \leftarrow \M{c}^{-1}P$ when the oldest event $c$
+expires. Let $\M{c} = I + \T{c}$ and $\delta_c = \delta(\cdot, c)$, a partial map on $Z$.
+
+\begin{proposition}
+\label{prop:invertible}
+$\det \M{c} = 0$ if $\delta_c$ has a cycle of even length, and $\det \M{c} = 2^{o_c}$ otherwise, where $o_c$ is the number
+of (odd) cycles of $\delta_c$. In particular $\M{c}^{-1}$ exists over $\Q$ iff $\delta_c$ has no even cycle, and
+$\M{c}^{-1}$ is an integer matrix iff $\delta_c$ is acyclic.
+\end{proposition}
+\begin{proof}
+Order the states so that $\M{c}$ is block triangular, with one block per cycle and $1$ elsewhere on the diagonal. On a cycle of length $L$, $\T{c}$ acts as a cyclic permutation matrix $C_L$, and
+$\det(I + C_L) = \prod_{j=0}^{L-1} (1 + e^{2\pi i j/L}) = 1 - (-1)^{L}$: $2$ for odd, $0$ for even $L$.
+\end{proof}
+
+For common CEP patterns (sequences with Kleene closure over types or sets of types, such as
+$A(B|G)^{*}A$) the only cycles of $\delta_c$ are self-loops: eviction is a subtraction and, for looping states,
+a halving. If $L(\gamma)$ is finite, every $\M{c}$ is unitriangular and no halving occurs. Patterns such as
+$(AA)^{*}B$, with an even cycle, exclude \inverse; the plans that only multiply still apply.
+
+\para{Eviction.} Let $X$ be the product after the eviction, so that $(I + \T{c})X = P$. Row $p$ of this equation
+reads $X[p] + X[\delta(p,c)] = P[p]$, or $X[p] = P[p]$ if $\delta(p,c)$ is undefined. Hence $X$ follows by
+subtractions, successors first, after one exact halved alternating sum per cycle. \inverse{} thus uses $n^2$
+numbers plus the symbol bytes, and fewer than $2n\,d$ additions, subtractions and halvings per operation. With
+exact integers it applies whenever all event matrices are invertible. Modulo a power of two it applies only if
+every $\delta_c$ is acyclic, since $2$ has no inverse there{}. A-Seq rejects subtracting
+each expiring event's match count, since a match would be subtracted once per event; subtraction works here because
+all entries of $P$ are corrected at once.
+
+
+
+\subsection{Number types and rounding}
+\label{sec:numbers}
+
+Entries of $P$ are bounded by $m^{\ell}$ ($m \ge 1$) for a finite language but by $2^{m}$ with Kleene closure. SuSe's 128-bit
+counters overflow at $3.4 \cdot 10^{38}$, after as few as 128 Kleene events. Three regimes follow.
+
+
+\para{Exact, unbounded.} With arbitrary-precision integers \inverse{} is the method of choice, since it adds and
+subtracts where the two-stacks variants multiply numbers of $\Theta(m)$ bits.
+
+\para{Exact, bounded.} For a finite language with words of length at most $\ell$, counts are at most
+$\sum_{\ell' \le \ell}\binom{m}{\ell'}$. For $ABCD$ this is within 64 bits up to about $1.45\cdot 10^{5}$ events
+and within 128 bits up to about $9.5\cdot 10^{9}$. Because the event matrices are unimodular, \inverse{} modulo $2^{64}$
+or $2^{128}$ is exact while the true counts are below the modulus, even if intermediate values wrap around.
+
+
+\para{Floating point.} For large Kleene windows we use the \emph{extended-exponent float}, a double with a 64-bit
+exponent, and the choice reverses, as \inverse{} is unsound there.
+
+\begin{lemma}
+\label{lem:exact-small}
+In a computation that starts from non-negative integers below $2^{p}$ and applies additions and multiplications,
+carried out in binary floating point with a $p$-bit significand, correct rounding and no overflow of an
+intermediate value, every result whose exact value is below $2^{p}$ is computed exactly.
+\end{lemma}
+\begin{proof}
+By induction over the computation: the operands of a sum below $2^{p}$ are below $2^{p}$, hence exact, and the
+sum is a representable integer; a product with a factor that is exactly $0$ is computed as $0$, whatever the
+computed value of the other factor, and any other product below $2^{p}$ has exact integer factors between $1$ and
+itself.
+\end{proof}
+
+\begin{theorem}
+\label{thm:float}
+Let $u = 2^{-p}$ be the unit roundoff, $\Delta$ the largest number of equally labelled transitions into one
+state, and $m$ a bound on the window's event count. In \rowstack{} and \rowstackrt, without overflow,
+every computed entry $\hat{\rho}[q]$ equals $\rho[q]$ if $\rho[q] < 2^{p}$, and satisfies
+$|\hat{\rho}[q] - \rho[q]| \le \eta\,\rho[q]$ with $\eta = \bigl(\Delta m + O(n \log m)\bigr)\,u\,(1 + o(1))$ in all
+cases. A span-semantics total over $N$ events has relative error at most
+$(dN + \Delta m + O(n\log m))\,u\,(1+o(1))$.
+\end{theorem}
+
+The first claim is Lemma~\ref{lem:exact-small}. The second is a forward error analysis in which the error
+exponents (numbers of factors $1 \pm u$) of a product's operands add~\cite{higham}.
+With the extended exponent nothing overflows. For double-precision significands and $m = 10^{6}$ the theorem
+guarantees all counts below $2^{53}$ exactly and about ten correct digits ($\Delta m u \approx 1.1\cdot
+10^{-10}$ for $\Delta = 1$); at least thirteen were observed on windows of up to $10^{5}$ events (Section~\ref{sec:exp-numeric}). Lemma~\ref{lem:exact-small}
+concerns counts: $\sm$ and $\avg$ (non-negative payloads) keep only an $O(m\,u)$ relative error bound, relative to
+the payloads as stored; our engines round payloads to 32-bit floats, a relative error of at most $2^{-24}$ in their
+normal range.
+\inverse{} has no such guarantee in floating point: when an event that precedes many Kleene events expires,
+$P[p] - X[\delta(p,c)]$ subtracts two numbers that agree in all representable digits.
+

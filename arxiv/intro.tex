@@ -1,0 +1,79 @@
+\section{Introduction}
+\label{sec:intro}
+
+Monitoring queries often ask not whether a pattern occurred but \emph{how often}: how many times was a price rise
+followed, after any number of drops, by another rise within an hour? Under skip-till-any-match~\cite{sase+}, every
+\emph{subsequence} of the window that spells a word of the pattern is a match, so matches can be exponentially
+many, too many to enumerate. Their counts feed averages, rankings and thresholds. Counting or aggregating them is
+\emph{event trend aggregation}~\cite{greta,cogra,hamlet}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/v2_teaser}
+\caption{Refining the slide of a 24-hour window (Citi Bike, $E(H|K)^{*}E$) from 12 hours to one second slows
+per-window counters \freshCbDayPwDrop-fold and \rowstackrt{} \freshCbDayCoreFlat-fold. Plans of prior work
+run in our library. The selector \abaxopt{} runs per-window counters at the coarsest slides (orange) and mostly
+\rowstack{} beyond (black). Grey band: $k \le 60$, the settings of prior
+work~\cite{greta,cogra}. Dotted line: mean gap between relevant events; to its right, results outnumber
+them. Hollow: first window not filled in 30\,s (rate overstated).}
+\label{fig:teaser}
+\end{figure}
+
+Fine slides matter. Consider per-ticker alerts on the count of $D^{+}U^{+}$ (down ticks, then up
+ticks) in DEBS 2022 trades~\cite{debs22gc} (Section~\ref{sec:exp-fresh}). An alert episode is a run of one-second boundaries above the
+threshold. DEBS 2022's 5-minute tumbling window misses \alertMissTumbling\% of the episodes a
+one-second slide reports.{}
+Fine slides are also costly for the counters of prior work (Figure~\ref{fig:teaser}). Flink's documentation
+advises against a one-day window with a one-second slide, as each element is copied into all its windows~\cite{flink-docs-windows}. An industry paper, Railgun~\cite{railgun}, states
+that engines widen the slides of long windows to minutes or hours though fraud detection needs per-event
+accuracy.
+
+This cost comes from expiry. An event lies in $k = \lceil\tau/s\rceil$ windows (length $\tau$, slide $s$).
+When it expires, a counter cannot tell how many matches start with it. Prior methods therefore replicate
+counters per start event (A-Seq~\cite{aseq}), per stored event (SuSe~\cite{suse}) or per window (GRETA,
+COGRA~\cite{greta,cogra}) and update every replica. For plain aggregates, Railgun's
+event reservoir and stream slicing~\cite{scotty} remove the factor $k$. In complex event processing (CEP), A-Seq finds that the
+window-aggregation techniques of its time ``cannot be applied to solve our CEP aggregation problem''~\cite{aseq}: an event's contribution
+depends on later events.
+
+\para{Aggregating matches is aggregating matrices.} Map an event of type $c$ to $\M{c} = I + \T{c}$, with $\T{c}$
+the transitions on $c$ of the pattern's deterministic $n$-state automaton. A partial match skips ($I$) or
+takes ($\T{c}$) the event. The initial state's row of a window's product counts its partial and
+complete matches per state. Matrices do not depend on later events and multiply associatively, so
+\emph{event trend aggregation is sliding-window aggregation over a non-commutative
+monoid}~\cite{swag-tutorial,daba}. A \emph{plan} is a way to evaluate this product. The counters of prior work are
+plans, which our system \sys{} also runs. One new plan costs $O(n^2)$ amortised operations per event for any
+window and slide, plus $O(n)$ per result. For coarse slides ($k$ up to a few tens), per-window counters are
+often fastest, although their cost grows with $k$ (Table~\ref{tab:sota}). A calibrated selector, \abaxopt, picks the plan per query.
+
+\para{Known and new.} Neither ingredient is new. Subsequence counts and automata have matrix
+representations~\cite{parikh-matrix,schutzenberger}, event matrices among them (Section~\ref{sec:related}).
+Sliding-window aggregation handles any associative operator, matrix products included~\cite{maslen-rockmore}.
+To our knowledge, linking both to event trend aggregation, where Kleene closure lets counts grow exponentially,
+is new, as is what it requires:
+
+\begingroup\setlength{\leftmargini}{12pt}
+\begin{itemize}
+\item \textbf{Reduction} (Section~\ref{sec:algebra}): for window and span semantics, \cnt, \sm, \avg,
+  negation, skip-till-next-match and contiguity.
+\item \textbf{Plans} (Section~\ref{sec:algorithms}): the counters of prior work are plans for one product.
+  \rowstack{} costs $O(n^2)$ operations per event amortised, \rowstackrt{} in the worst case while the window's
+  event count varies within a constant factor, both plus $O(n)$ per result. In floating point both guarantee about ten digits for
+  million-event windows. \inverse{} evicts by subtraction for invertible event matrices in exact arithmetic.
+\item \textbf{Space} (Section~\ref{sec:space}): exact counts over $m$ events need $\Theta(m)$ bits, as do
+  constant-factor approximations for Kleene patterns. A \emph{vector smooth histogram} certifies the logarithm of
+  any count within a factor $1-\eps$ in $O(\eps^{-1}\log m)$ numbers. For finite languages this takes
+  $\Theta(\eps^{-1}\log m\,\log\log m)$ bits if $(\log_2 m)^{-1/2} \le \eps \le 1/2$.
+\item \textbf{Selection} (Section~\ref{sec:plans}): a calibrated cost model picks a plan per query, from per-key
+  statistics on partitioned streams. We report \abaxcore{} (new plans) and \abaxopt{} (all plans).
+\item \textbf{Evidence} (Section~\ref{sec:evaluation}): five real streams with windows up to 30 days and slides
+  down to one second on windows up to a day (RQ1); a held-out grid on \selWithinTen\% of which \abaxopt{} is within
+  10\% of the fastest plan of the same number type, against \selOldWithinTen\% for prior and \selNewWithinTen\% for new plans
+  alone (RQ2); an ablation from the IBM library~\cite{ibm-swag} and tail latencies (RQ3); SuSe's code and the histogram (RQ4).
+  \end{itemize}
+\endgroup
+
+\noindent\emph{Scope:} no predicates between adjacent events of a match; negation only of event types under
+skip-till-any-match, not of sub-patterns; \textsc{Min}/\textsc{Max} unoptimised. \abaxcore{} buffers every relevant
+event; A-Seq and COGRA store none, at the replication cost above. In sparse partitions, where a window holds a
+handful of events per key, results dominate the cost, and the new plans gain little or lose. This version omits most proofs.

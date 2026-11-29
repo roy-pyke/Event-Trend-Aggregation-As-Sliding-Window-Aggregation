@@ -1,0 +1,113 @@
+\section{Problem and State of the Art}
+\label{sec:problem}
+
+\begin{table}[t]
+\caption{Cost per event under sliding windows, in arithmetic operations on counters. Lower part: ours
+(Sections~\ref{sec:algorithms}, \ref{sec:space}). $m$: relevant events in the window; $m_s$: start events
+among them; $k$: windows per event; $\ell$: pattern length; $n$: automaton states; $d$: transitions per symbol;
+$|S|$: summary size; $u$: unit roundoff; \vsh: vector smooth histogram; $\beta$, $\eps$: its accuracy; $\delta_c = \delta(\cdot,c)$.}
+\label{tab:sota}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l@{\ }l@{\ \ }l@{\ }l@{}}
+\toprule
+approach & time per event & state (counters) & answer \\
+\midrule
+A-Seq~\cite{aseq} & $O(m_s)$ & $O(m_s\,\ell)$ & exact \\
+GRETA~\cite{greta} & $O(m\,k)$ & $O(m\,k)$ & exact \\
+COGRA~\cite{cogra} & $O(k\,\ell)$ & $O(k\,\ell)$ & exact \\
+SuSe~\cite{suse}$^{c}$ & $O(\min\{m,|S|\}^2 n^2)$ & $O(|S|\, n)$ & lower bound \\
+\midrule
+\inverse{}$^{a}$ & $O(n\,d)$ & $n^2$\,$^{\dagger}$ & exact \\
+\rowstack & $O(n^2)$ amortised & $O(n^{1.5}\sqrt{m} + n^2)$\,$^{\dagger}$ & rel.\ error $O(nmu)$ \\
+\rowstackrt & $O(n^2)$\,$^{b}$ & $O(n^{1.5}\sqrt{m} + n^2\log m)$\,$^{\dagger}$ & rel.\ error $O(nmu)$ \\
+\vsh, finite $L(\gamma)$ & $O(n^2)$ amortised & $O(n^2 \ell\, \beta^{-1}\log m)$ & factor $1\pm\beta$ \\
+\vsh, every $\gamma$ & $O(n^2)$ amortised & $O(n^2 \eps^{-1}\log m)$ & power bounds ($\eps$) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\raggedright $^{\dagger}$\,Plus the event buffer: a symbol and a timestamp per relevant event.
+$^{a}$\,With exact integers if no $\delta_c$ has a cycle of even length; with 64- or 128-bit integers only if
+every $\delta_c$ is acyclic (e.g., finite $L(\gamma)$).
+$^{b}$\,Per push; a pop costs $O(n^2\log m)$, and $O(n^2)$ while the number of window events varies by at most
+a constant factor (Theorem~\ref{thm:rt}).
+$^{c}$\,An insertion into the summary costs $O(\min\{m,|S|\}\,n^2)$ and a removal $O(\min\{m,|S|\}^2 n^2)$
+\cite[Table~3]{suse}, with $|Z|$, the states of SuSe's NFA, in place of $n$; a full summary may replace a stored
+event by the new one.
+Power bounds ($\eps$): $\mathit{lo} \le \cnt \le \mathit{hi}$ with $\mathit{lo} \ge \kappa\,\mathit{hi}^{\,1-\eps}$
+for a constant $\kappa \in (0,1]$.\par}
+\end{table}
+
+\subsection{Subsequence-match aggregation}
+
+\para{Streams.} Let $\Sigma$ be a finite alphabet of event types. A \emph{stream} is a sequence of events
+$e_i = (c_i, t_i, v_i)$, $i = 1, 2, \ldots$, with type $c_i \in \Sigma$, timestamp $t_i \in \N$ (non-decreasing)
+and payload $v_i \in \Q_{\ge 0}$. As in prior work, a type abstracts the outcome of \emph{local} predicates on an
+event (``price rose by more than 0.5\%''), and equivalence predicates (``same stock'') are handled by
+partitioning the stream and evaluating the query per partition.
+
+\para{Queries.} A query $(\gamma, \tau, \mathcal{A})$ consists of a regular expression $\gamma$ over $\Sigma$
+(concatenation, union, Kleene star, $+$, $?$), a window length $\tau$ and an aggregate $\mathcal{A}$. A
+\emph{match} is a non-empty set of positions $J = \{i_1 < \cdots < i_r\}$ whose types spell a word of the
+language, $c_{i_1} \cdots c_{i_r} \in L(\gamma)$. Positions need not be contiguous and every such set is a match:
+this is \emph{skip-till-any-match}~\cite{sase+}, under which $A B^{*} C$ already has $2^{b}$ matches
+in a window with $b$ events of type $B$ between an $A$ and a $C$. Negation and other match semantics are
+added in Section~\ref{sec:semantics}. Two window conventions are in use; we support both.
+
+\begin{definition}[Window semantics]
+\label{def:window}
+The window at time $t$ is $W_\tau(t) = \{ i : t - \tau < t_i \le t \}$, with matches
+$\mathcal{M}^{\mathrm{win}}_\tau(t) = \{ J \text{ match} : J \subseteq W_\tau(t)\}$. A query
+``\textsc{within} $\tau$ \textsc{slide} $s$'' asks for $\mathcal{A}(\mathcal{M}^{\mathrm{win}}_\tau(t))$ at every
+$t = s, 2s, 3s, \ldots$ (GRETA, COGRA~\cite{greta,cogra}; A-Seq~\cite{aseq} slides with every event).
+\end{definition}
+
+\begin{definition}[Span semantics]
+\label{def:span}
+The matches at time $t$ are those seen so far with first and last events at most $\tau$ apart,
+$\mathcal{M}^{\mathrm{span}}_\tau(t) = \{ J \text{ match} : t_{i_r} \le t,\ t_{i_r} - t_{i_1} \le \tau \}$; the
+aggregate may be requested at arbitrary, a priori unknown times (SuSe~\cite{suse}).
+\end{definition}
+
+\para{Aggregates.} $\cnt(\mathcal{M}) = |\mathcal{M}|$; $\sm(\mathcal{M}) = \sum_{J \in \mathcal{M}} \sum_{i \in J} v_i$;
+$\avg = \sm / \cnt$. Section~\ref{sec:semiring} adds \textsc{Min} and \textsc{Max}.
+
+
+\para{Automata and notation.} Throughout, $\mathcal{D} = (Z, \Sigma, \delta, z_0, F)$ is the minimal \emph{trim}
+deterministic automaton of $L(\gamma)$ ($\delta$ is partial; every state lies on a path from $z_0$ to $F$), with
+$n = |Z|$ states and at most $d \le n$ transitions per symbol. Determinism matters for counting: on a DFA, accepting runs
+correspond one-to-one to matches, whereas an ambiguous NFA may have several for one match. An event
+whose type labels no transition is \emph{irrelevant}: it changes no count. We write $m$ for the
+number of relevant events in a window, $m_s$ for the number of \emph{start events} among them ($\delta(z_0, c_i)$ is defined) and
+$k = \lceil \tau/s \rceil$ for the largest number of windows an event falls into. We write $\ell$ for
+the pattern length (for finite $L(\gamma)$, the longest word length) and $u$ for the unit roundoff of floating point.
+
+
+\subsection{What an arriving event costs today}
+\label{sec:sota}
+
+The approaches below avoid constructing matches. They differ in how they cope with events leaving the window
+(Table~\ref{tab:sota}).
+
+\para{A-Seq}~\cite{aseq} keeps one counter per prefix of a sequence pattern. A match expires with its
+first event, so A-Seq keeps prefix counters per start event in the window (\emph{start-event marking}, SEM): ``the
+time complexity of SEM is thus~$k$''~\cite{aseq}, where its $k$ is our $m_s$. It supports sequence patterns without
+Kleene closure, stores no events and sets aside subtracting the matches of an expiring event
+(Section~\ref{sec:inverse}).
+
+\para{GRETA}~\cite{greta} supports Kleene patterns with predicates on adjacent events and stores every event with
+one aggregate per window instance the event falls into. \textbf{COGRA}~\cite{cogra} shows that without such
+predicates one aggregate per event type suffices, and it stores no events. Under sliding windows ``we maintain
+aggregates per window''~\cite{cogra}, so an event updates $k$ sets of aggregates. GRETA's optimality
+proof assumes such predicates, so it does not cover queries without them (Section~\ref{sec:related}).
+
+\para{SuSe}~\cite{suse} evaluates regular expressions under span semantics. Its \emph{StateSummary} keeps $n$
+counters per stored event and updates those of all stored events in the window whenever it stores an event. It stores only a
+\emph{summary} of at most $|S|$ events, selected by a benefit heuristic. It reports the aggregate over the
+matches \emph{among the stored events}: a lower bound without an accuracy guarantee.
+
+\para{The common pattern.} Every prior approach attaches state to objects whose number grows with the window or its
+overlap: start events, window instances, stored events. These layouts return in Section~\ref{sec:planspace}
+as the \emph{per-start} and \emph{per-window} plans and the \emph{per-event} baseline. Section~\ref{sec:algebra} shows
+that an $n\times n$ matrix per \emph{window segment} composes associatively.

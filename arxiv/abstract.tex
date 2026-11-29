@@ -1,0 +1,20 @@
+Event trend aggregation counts or aggregates the exponentially many subsequence matches of a regular expression
+in a sliding window.
+Running counts cannot drop expired matches, so prior methods keep counters per start event, stored event or
+window. An event costs time at least linear in the window content or in the number $k$ of windows. Prior
+work uses $k\le60$ or short windows.
+This cost is not inherent.
+Mapping an event to $I+T_c$, with $T_c$ the transitions of the pattern's $n$-state automaton on its type $c$,
+makes a window a matrix product. The problem becomes sliding-window aggregation over a
+non-commutative monoid. Prior counter layouts are \emph{plans} for this product.
+\rowstack{} costs $O(n^2)$ amortised operations per event for any window and slide, plus $O(n)$ per
+result. In floating point, \rowstack{} and \rowstackrt{} guarantee about ten digits for a million events.
+A calibrated selector, \abaxopt, also runs prior plans (often fastest at coarse slides).
+Exact counts and, for Kleene patterns, constant-factor approximations need linear space. A vector smooth histogram
+certifies a count's magnitude in polylogarithmic space.
+On bike-sharing data, refining a 24-hour window's slide from 12 hours to one second slows per-window counters
+\freshCbDayPwDrop-fold and \rowstackrt{} \freshCbDayCoreFlat-fold.
+On \selGridPoints{} held-out settings, mostly synthetic, \abaxopt{} is within 10\% of the fastest plan for the
+requested number type in \selWithinTen\% of them.
+At the finest slides of five real streams' main queries, it is \realFineSpeedMin{} to
+\realFineSpeedMax{} times faster than the fastest prior plan.
