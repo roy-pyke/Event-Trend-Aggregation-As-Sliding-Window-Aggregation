@@ -1,5 +1,5 @@
 
-\begin{thebibliography}{54}
+\begin{thebibliography}{56}
 
 
 \ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
@@ -168,6 +168,40 @@
 \newblock
 \urldef\tempurl%
 \url{https://doi.org/10.1137/S0097539701398363}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Diehl, Ebrahimi-Fard, and Tapia}{Diehl
+  et~al\mbox{.}}{2020}]%
+        {deft-timewarp}
+\bibfield{author}{\bibinfo{person}{Joscha Diehl}, \bibinfo{person}{Kurusch
+  Ebrahimi-Fard}, {and} \bibinfo{person}{Nikolas Tapia}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Time-Warping Invariants of Multidimensional Time
+  Series}.
+\newblock \bibinfo{journal}{\emph{Acta Applicandae Mathematicae}}
+  \bibinfo{volume}{170}, \bibinfo{number}{1} (\bibinfo{year}{2020}),
+  \bibinfo{pages}{265--290}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s10440-020-00333-x}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Diehl, Ebrahimi-Fard, and Tapia}{Diehl
+  et~al\mbox{.}}{2022}]%
+        {deft-tropical}
+\bibfield{author}{\bibinfo{person}{Joscha Diehl}, \bibinfo{person}{Kurusch
+  Ebrahimi-Fard}, {and} \bibinfo{person}{Nikolas Tapia}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Tropical Time Series, Iterated-Sums Signatures, and
+  Quasisymmetric Functions}.
+\newblock \bibinfo{journal}{\emph{SIAM Journal on Applied Algebra and
+  Geometry}} \bibinfo{volume}{6}, \bibinfo{number}{4} (\bibinfo{year}{2022}),
+  \bibinfo{pages}{563--599}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1137/20M1380041}
 \showDOI{\tempurl}
 
 

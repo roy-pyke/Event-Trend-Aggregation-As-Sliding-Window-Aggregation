@@ -56,6 +56,12 @@ update. Their answers are tuples of positions, so their counts stay polynomial. 
 exponentially with the window, which our space bounds and number types address.
 Event matrices are the linear representation~\cite{schutzenberger,weighted-automata,mohri} of the weighted
 automaton that adds a skip loop to every state.
+Iterated-sums signatures~\cite{deft-timewarp,deft-tropical} sum, over any commutative semiring, the products of
+per-step weights along all increasing index tuples of a time series, one coefficient per word. Adjacent intervals
+multiply, and over a semiring an interval cannot be removed~\cite{deft-tropical}. For a sequence pattern these
+coefficients are the entries of the semiring event-matrix product (Section~\ref{sec:semiring}). Their algorithms
+compute prefixes and all subintervals of a fixed series; Kleene closure, sliding windows with expiry, other match
+semantics and space bounds lie outside that work.
 
 
 \para{Synopses for sliding windows.} Smooth and exponential histograms~\cite{smooth,dgim}, also combined with
